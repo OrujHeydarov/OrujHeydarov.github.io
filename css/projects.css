@@ -1,107 +1,158 @@
 /* =========================================================
-   Projects page styles
-   Sections: 1. Project list  2. Media  3. Text  4. Responsive
+   Projects page — "Islands Discovered"
+   1. Voyage logs (one per project)   2. The crew   3. Responsive
    ========================================================= */
 
-/* ---------- 1. Project list ---------- */
-.projects {
+/* ---------- 1. Voyage logs ---------- */
+.voyage-logs {
   display: grid;
-  gap: 2.5rem;
-  padding-block: 1.5rem 4.5rem;
+  gap: clamp(4rem, 9vw, 7rem);
+  padding-block: 1rem clamp(3rem, 7vw, 5rem);
 }
 
-.project {
+.voyage-log {
   display: grid;
-  grid-template-columns: 1fr 1.15fr;
-  background: var(--card);
-  border: 2px solid var(--ink);
-  border-radius: var(--radius);
-  box-shadow: 6px 6px 0 var(--ink);
-  overflow: hidden;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
 }
+.voyage-log--flip .voyage-log__media { order: 2; }
 
-/* Every second project puts the image on the right */
-.project:nth-child(even) .project__media { order: 2; border-right: 0; border-left: 2px solid var(--ink); }
-
-/* ---------- 2. Media (image linking to the video) ---------- */
-.project__media {
-  position: relative;
-  display: flex;
-  align-items: center;     /* video frame sits in the middle of a dark panel */
-  overflow: hidden;
-  border-right: 2px solid var(--ink);
-  background: var(--ink);
+.voyage-log__media {
+  display: block;
+  border-radius: var(--radius-sm);
+  background: var(--navy);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45), 0 0 0 1px var(--line-strong);
 }
-.project__media img {
+.voyage-log__media img {
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  transition: transform 0.3s ease, opacity 0.3s ease;
+  border-radius: var(--radius-sm);
+  filter: saturate(0.85) brightness(0.9);
+  transition: filter 0.4s ease, transform 0.6s var(--ease-out);
 }
-.project__media:hover img { transform: scale(1.03); opacity: 0.9; }
+.voyage-log__media:hover img { filter: saturate(1) brightness(1); }
 
-.project__play {
+.voyage-log__play {
   position: absolute;
   left: 50%; top: 50%;
-  transform: translate(-50%, -50%);
+  z-index: 1;
   display: grid;
   place-items: center;
-  width: 52px; height: 52px;
-  padding-left: 4px; /* optically centres the triangle */
-  font-size: 1.2rem;
-  color: #fff;
-  background: var(--accent-dark);
-  border: 2px solid var(--ink);
+  width: 68px; height: 68px;
+  margin: -34px 0 0 -34px;
+  background: rgba(7, 27, 43, 0.7);
+  border: 1px solid var(--cyan);
   border-radius: 50%;
-  box-shadow: 3px 3px 0 var(--ink);
+  box-shadow: 0 0 0 0 rgba(141, 238, 238, 0.5);
+  animation: ping 2.4s ease-out infinite;
+  transition: transform 0.3s var(--ease-out), background-color 0.3s ease;
+}
+.voyage-log__play svg { width: 26px; height: 26px; margin-left: 3px; fill: var(--cyan); }
+.voyage-log__media:hover .voyage-log__play { transform: scale(1.1); background: var(--cyan); }
+.voyage-log__media:hover .voyage-log__play svg { fill: var(--navy); }
+@keyframes ping {
+  0%   { box-shadow: 0 0 0 0 rgba(141, 238, 238, 0.45); }
+  80%, 100% { box-shadow: 0 0 0 22px rgba(141, 238, 238, 0); }
 }
 
-/* ---------- 3. Text ---------- */
-.project__body {
+.voyage-log__body {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.85rem;
-  padding: clamp(1.25rem, 3vw, 2rem);
+  gap: 1rem;
 }
-.project__body p { margin: 0; }
-.project__title { font-size: clamp(1.3rem, 2.6vw, 1.65rem); margin: 0; }
-
-.tags {
+.voyage-log__body > p { margin: 0; color: var(--muted); }
+.voyage-log__label {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  list-style: none;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--powder);
+}
+.voyage-log__label span {
+  padding: 0.2rem 0.6rem;
+  color: var(--navy);
+  background: var(--cyan);
+  border-radius: 999px;
+}
+.voyage-log__title { margin: 0; font-size: clamp(1.7rem, 3.4vw, 2.4rem); }
+.voyage-log__role {
+  width: 100%;
+  padding: 0.9rem 1.1rem;
+  font-size: 0.97rem;
+  color: var(--text);
+  background: rgba(141, 238, 238, 0.05);
+  border-left: 2px solid var(--cyan);
+  border-radius: 0 10px 10px 0;
+}
+.voyage-log__role strong { color: var(--cyan); }
+
+/* ---------- 2. The crew ---------- */
+.crew-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.1rem;
   margin: 0;
   padding: 0;
+  list-style: none;
 }
-.tags li {
+.crew-card { transition: border-color 0.3s ease, transform 0.3s var(--ease-out); }
+.crew-card:hover { border-color: var(--line-strong); transform: translateY(-4px); }
+.crew-card__avatar {
+  display: grid;
+  place-items: center;
+  width: 58px; height: 58px;
+  margin-bottom: 1rem;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--navy);
+  background: radial-gradient(circle at 35% 30%, #fff, var(--cyan) 60%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(141, 238, 238, 0.12), var(--glow);
+}
+.crew-card__name { margin: 0; font-size: 1.25rem; }
+.crew-card__role {
+  margin: 0.25rem 0 0.9rem;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
-  padding: 0.2rem 0.6rem;
-  background: var(--paper);
-  border: 1px solid var(--ink);
-  border-radius: 6px;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--powder);
+}
+.crew-card__list {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+.crew-card__list li { position: relative; padding-left: 1.1rem; line-height: 1.45; }
+.crew-card__list li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0.55em;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--cyan);
 }
 
-.project__role {
-  width: 100%;
-  padding: 0.75rem 1rem;
-  background: var(--paper);
-  border-left: 4px solid var(--accent);
-  border-radius: 0 8px 8px 0;
-  font-size: 0.97rem;
+/* ---------- 3. Responsive ---------- */
+@media (max-width: 1000px) {
+  .crew-list { grid-template-columns: repeat(2, 1fr); }
 }
-
-.btn--small { padding: 0.5rem 1rem; font-size: 0.95rem; }
-
-/* ---------- 4. Responsive ---------- */
 @media (max-width: 820px) {
-  .project { grid-template-columns: 1fr; }
-  .project .project__media,
-  .project:nth-child(even) .project__media {
-    order: 0;
-    border: 0;
-    border-bottom: 2px solid var(--ink);
-  }
+  .voyage-log { grid-template-columns: 1fr; }
+  .voyage-log--flip .voyage-log__media { order: 0; }
+}
+@media (max-width: 560px) {
+  .crew-list { grid-template-columns: 1fr; }
 }

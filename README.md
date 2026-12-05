@@ -3,19 +3,28 @@
 My personal portfolio website, built for **SITE 1101: Principles of Information Systems** at ADA University.
 It presents who I am, my background and skills, and three team projects from the course.
 
+The design theme is **"The Grand Line: A Developer's Journey"**: the site is a dark nautical chart that
+visitors explore like a voyage, with islands for each chapter, a wanted-poster profile card and a crew
+section for the team. All artwork (sea chart, compass, islands, ship, waves) is original CSS and SVG.
+
 **Live site:** https://orujheydarov.github.io
 
 ## Pages
 
 | Page | File | Contents |
 |------|------|----------|
-| Home | `index.html` | Profile photo, personal introduction, quick facts |
-| About | `about.html` | Education, achievements, skills (unlocked by a logo-catching game), interests |
-| Projects | `projects.html` | Logic Gates, Hour of Code (Hour of AI), and LEGO EV3 Robotics projects with videos |
+| Home | `index.html` | Introduction, wanted-poster profile card, voyage route map of the site, key achievements |
+| About | `about.html` | "The Captain's Log": achievements timeline, skills (unlocked by a logo-catching game), interests |
+| Projects | `projects.html` | "Islands discovered": three team projects with videos, plus the Team 63 crew |
 
 ## Features
 
-- Responsive layout for desktop, tablet, and mobile, with a collapsible navigation menu
+- Signature mouse spotlight: a soft cyan light follows the cursor with smooth easing and a faint trail,
+  revealing a hidden sea-chart texture underneath. It never blocks clicks or text selection, is turned off
+  on touch screens, and follows the cursor without animation when reduced motion is requested
+- Animated voyage route on the Home page (a ship sails between the islands), scroll-reveal sections,
+  a reading-progress line under the header, and smooth page transitions in supporting browsers
+- Responsive layout for desktop, tablet, and mobile, with a full-screen navigation menu on small screens
 - Gamified skills section on the About page: 3 levels (10 programming-language logos each, 3 lives per level,
   retry a lost level). Each cleared level unlocks one skill group, and progress is saved in the browser
   (localStorage), so unlocked skills stay visible after a refresh. Playable with the keyboard (↑ ↓ / W S) or by tapping a lane
@@ -31,15 +40,18 @@ OrujHeydarov.github.io/
 ├── about.html              # About page
 ├── projects.html           # Projects page
 ├── css/
-│   ├── style.css           # Shared styles: variables, header, footer, buttons, cards
+│   ├── style.css           # Shared styles: theme colours, ocean background, spotlight, header, footer
+│   ├── home.css            # Home page styles (hero, wanted poster, route map)
 │   ├── about.css           # About page styles
 │   └── projects.css        # Projects page styles
 ├── js/
-│   ├── main.js             # Mobile menu and footer year (every page)
+│   ├── main.js             # Menu, header on scroll, progress line, scroll reveal, footer year
+│   ├── spotlight.js        # Mouse spotlight and sea-chart reveal (every page)
 │   ├── tech-logos.js       # Logo data for the game (Simple Icons, CC0)
 │   └── about.js            # Logo-catching game and skills reveal (About page)
 ├── assets/images/
 │   ├── profile.jpg         # Profile photo
+│   ├── sea-chart.svg       # Original sea-chart background texture
 │   └── projects/           # Project images (frames from the project videos)
 └── README.md
 ```
@@ -74,7 +86,8 @@ The projects were completed with Team 63: Nadir Babazade, Aykhan Alakbarov, and 
 
 ## Credits
 
-- Fonts: [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk) and [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) via Google Fonts
+- Fonts: [Fraunces](https://fonts.google.com/specimen/Fraunces), [Manrope](https://fonts.google.com/specimen/Manrope) and [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) via Google Fonts
+- Theme inspired by the idea of a sea voyage; no official artwork, logos or characters from any anime are used
 - GitHub icon: [GitHub Octicons](https://github.com/primer/octicons)
 - Technology logos in the game: [Simple Icons](https://simpleicons.org) (CC0)
 

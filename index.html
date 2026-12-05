@@ -3,22 +3,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Oruj Heydarov | Home</title>
-  <meta name="description" content="Personal portfolio of Oruj Heydarov, Computer Science student at ADA University.">
+  <title>Oruj Heydarov | The Grand Line: A Developer's Journey</title>
+  <meta name="description" content="Oruj Heydarov, Computer Science student at ADA University, charting a course through the Grand Line of code.">
+  <meta name="theme-color" content="#071B2B">
+  <script>document.documentElement.classList.add("js");</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Ocean background: faint sea chart + the part revealed by the spotlight (js/spotlight.js) -->
+  <div class="ocean" aria-hidden="true">
+    <div class="ocean__chart"></div>
+    <div class="ocean__reveal"></div>
+  </div>
+  <div class="voyage-progress" aria-hidden="true"></div>
 
   <!-- ===== Header / navigation (same on every page) ===== -->
   <header class="site-header">
     <nav class="nav container" aria-label="Main">
       <a class="nav__brand" href="index.html" aria-label="Oruj Heydarov, home">
-        <span class="nav__logo">OH</span>
-        <span class="nav__name">Oruj Heydarov</span>
+        <svg class="nav__compass" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="20" cy="20" r="13" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="1.5 3"/><path d="M20 4l3.2 12.8L36 20l-12.8 3.2L20 36l-3.2-12.8L4 20l12.8-3.2z" fill="currentColor" fill-opacity=".2" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/><path d="M20 4l3.2 12.8L20 20zM20 36l-3.2-12.8L20 20z" fill="currentColor"/></svg>
+        <span class="nav__name">Oruj Heydarov<small>The Grand Line</small></span>
       </a>
 
       <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
@@ -27,9 +37,9 @@
       </button>
 
       <ul class="nav__menu" id="nav-menu">
-        <li><a class="nav__link" href="index.html" aria-current="page">Home</a></li>
-        <li><a class="nav__link" href="about.html">About</a></li>
-        <li><a class="nav__link" href="projects.html">Projects</a></li>
+        <li><a class="nav__link" href="index.html" aria-current="page"><span class="nav__num" aria-hidden="true">01</span>Home</a></li>
+        <li><a class="nav__link" href="about.html"><span class="nav__num" aria-hidden="true">02</span>About</a></li>
+        <li><a class="nav__link" href="projects.html"><span class="nav__num" aria-hidden="true">03</span>Projects</a></li>
         <li>
           <a class="nav__link nav__github" href="https://github.com/OrujHeydarov/OrujHeydarov.github.io" target="_blank" rel="noopener">
             <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
@@ -40,64 +50,199 @@
     </nav>
   </header>
 
-  <!-- ===== Home: hero introduction ===== -->
   <main id="main">
-    <section class="hero container">
-      <div class="hero__photo-wrap">
-        <img class="hero__photo" src="assets/images/profile.jpg" alt="Portrait of Oruj Heydarov" width="800" height="800">
+    <!-- ===== Hero ===== -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <p class="eyebrow hero__eyebrow">Log entry 001 &middot; ADA University, Baku</p>
+          <h1 class="hero__title">
+            <span class="hero__kicker">Ahoy, I&rsquo;m</span>
+            <span class="hero__name">Oruj Heydarov</span>
+          </h1>
+          <p class="hero__tagline">A Computer Science student charting a course through the <em>Grand&nbsp;Line</em> of code.</p>
+          <p class="hero__lead">
+            I am a Computer Science student at ADA University with a strong interest in programming,
+            technology, and problem-solving. I have a background in mathematics and enjoy learning new
+            skills, exploring innovative ideas, and challenging myself. My goal is to become a skilled
+            software developer and contribute to meaningful technological projects.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="projects.html">Explore the islands <span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn--ghost" href="about.html">Read the captain&rsquo;s log</a>
+          </div>
+          <dl class="hero__coords">
+            <div><dt>Lat</dt><dd>40.39&deg; N</dd></div>
+            <div><dt>Long</dt><dd>49.85&deg; E</dd></div>
+            <div><dt>Class of</dt><dd>2030</dd></div>
+          </dl>
+        </div>
+
+        <!-- Wanted-poster style portrait (original design) -->
+        <figure class="poster" aria-labelledby="poster-name">
+          <div class="poster__paper">
+            <p class="poster__head" aria-hidden="true">Wanted</p>
+            <p class="poster__sub">for relentless curiosity</p>
+            <div class="poster__photo">
+              <img src="assets/images/profile.jpg" alt="Portrait of Oruj Heydarov" width="800" height="800">
+            </div>
+            <p class="poster__name" id="poster-name">Oruj Heydarov</p>
+            <p class="poster__bounty"><span class="poster__label">Bounty</span> 665.7<small>/700</small></p>
+            <figcaption class="poster__note">DİM university entrance exam score</figcaption>
+          </div>
+        </figure>
       </div>
 
-      <div class="hero__text">
-        <p class="eyebrow">Computer Science &middot; ADA University &middot; Class of 2030</p>
-        <h1 class="hero__title">Hi, I'm <span class="highlight">Oruj Heydarov</span>.</h1>
-        <p class="hero__lead">
-          I am a Computer Science student at ADA University with a strong interest in programming,
-          technology, and problem-solving. I have a background in mathematics and enjoy learning new
-          skills, exploring innovative ideas, and challenging myself.
-        </p>
-        <p>
-          My goal is to become a skilled software developer and contribute to meaningful technological projects.
-        </p>
+      <div class="waves" aria-hidden="true">
+        <svg class="wave wave--back" viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0 60c240 40 480 40 720 0s480-40 720 0 480 40 720 0 480-40 720 0v60H0z"/></svg>
+        <svg class="wave wave--mid" viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0 70c180-30 360-30 540 0s360 30 540 0 360-30 540 0 360 30 540 0 360-30 540 0 180 15 180 15v35H0z"/></svg>
+        <svg class="wave wave--front" viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0 80c240 25 480 25 720 0s480-25 720 0 480 25 720 0 480-25 720 0v40H0z"/></svg>
+      </div>
+    </section>
 
-        <div class="hero__actions">
-          <a class="btn btn--primary" href="projects.html">See my projects</a>
-          <a class="btn btn--ghost" href="about.html">More about me</a>
+    <!-- ===== The route: islands on a sea chart ===== -->
+    <section class="section voyage" aria-labelledby="voyage-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">The route</p>
+          <h2 id="voyage-title" class="section-title">Every island is a <em>chapter</em></h2>
+          <p class="lead">Follow the ship across the chart: my story, three team projects, and a port where you can reach me.</p>
+        </div>
+
+        <div class="voyage__map">
+          <svg class="voyage__route" viewBox="0 0 1000 420" aria-hidden="true" focusable="false">
+            <path id="route-path" class="voyage__path" d="M90 252C170 252 210 122 300 122S420 290 500 290 610 130 700 130 830 260 910 260"/>
+            <g class="voyage__ship">
+              <path d="M-15 3h30l-6 8h-18z" class="ship__hull"/>
+              <path d="M0 3v-23" class="ship__mast"/>
+              <path d="M1.5-21L14 1H1.5z" class="ship__sail"/>
+              <path d="M-1.5-17L-11 1h9.5z" class="ship__sail ship__sail--small"/>
+              <animateMotion dur="24s" repeatCount="indefinite" calcMode="linear"><mpath href="#route-path"/></animateMotion>
+            </g>
+          </svg>
+          <ol class="islands">
+          <li class="islands__item" style="--x: 9%; --y: 60%; --delay: 0.00s" data-reveal>
+            <a class="island" href="about.html">
+            <svg class="island__art" viewBox="0 0 120 80" aria-hidden="true" focusable="false">
+              <ellipse cx="60" cy="56" rx="54" ry="16" class="island__shore"/>
+              <ellipse cx="60" cy="56" rx="44" ry="11" class="island__shore island__shore--inner"/>
+              <path d="M22 56c8-15 22-24 38-24s30 9 38 24z" class="island__land"/>
+              <path d="M60 32V8" class="island__pole"/>
+              <path d="M60 9h22l-6 6 6 6H60z" class="island__flag"/>
+              <text x="68" y="19" class="island__num">I</text>
+            </svg>
+              <span class="island__label">Island I</span>
+              <span class="island__name">Captain&rsquo;s Log</span>
+              <span class="island__desc">Background, achievements &amp; skills</span>
+            </a>
+          </li>
+          <li class="islands__item" style="--x: 30%; --y: 29%; --delay: 0.08s" data-reveal>
+            <a class="island" href="projects.html#logic-gates">
+            <svg class="island__art" viewBox="0 0 120 80" aria-hidden="true" focusable="false">
+              <ellipse cx="60" cy="56" rx="54" ry="16" class="island__shore"/>
+              <ellipse cx="60" cy="56" rx="44" ry="11" class="island__shore island__shore--inner"/>
+              <path d="M22 56c8-15 22-24 38-24s30 9 38 24z" class="island__land"/>
+              <path d="M60 32V8" class="island__pole"/>
+              <path d="M60 9h22l-6 6 6 6H60z" class="island__flag"/>
+              <text x="68" y="19" class="island__num">II</text>
+            </svg>
+              <span class="island__label">Island II</span>
+              <span class="island__name">Logic Gate Isle</span>
+              <span class="island__desc">NOT, AND, OR &amp; XOR from transistors</span>
+            </a>
+          </li>
+          <li class="islands__item" style="--x: 50%; --y: 69%; --delay: 0.16s" data-reveal>
+            <a class="island" href="projects.html#hour-of-ai">
+            <svg class="island__art" viewBox="0 0 120 80" aria-hidden="true" focusable="false">
+              <ellipse cx="60" cy="56" rx="54" ry="16" class="island__shore"/>
+              <ellipse cx="60" cy="56" rx="44" ry="11" class="island__shore island__shore--inner"/>
+              <path d="M22 56c8-15 22-24 38-24s30 9 38 24z" class="island__land"/>
+              <path d="M60 32V8" class="island__pole"/>
+              <path d="M60 9h22l-6 6 6 6H60z" class="island__flag"/>
+              <text x="68" y="19" class="island__num">III</text>
+            </svg>
+              <span class="island__label">Island III</span>
+              <span class="island__name">Hour of AI Harbor</span>
+              <span class="island__desc">Teaching 22 students to code</span>
+            </a>
+          </li>
+          <li class="islands__item" style="--x: 70%; --y: 31%; --delay: 0.24s" data-reveal>
+            <a class="island" href="projects.html#robotics">
+            <svg class="island__art" viewBox="0 0 120 80" aria-hidden="true" focusable="false">
+              <ellipse cx="60" cy="56" rx="54" ry="16" class="island__shore"/>
+              <ellipse cx="60" cy="56" rx="44" ry="11" class="island__shore island__shore--inner"/>
+              <path d="M22 56c8-15 22-24 38-24s30 9 38 24z" class="island__land"/>
+              <path d="M60 32V8" class="island__pole"/>
+              <path d="M60 9h22l-6 6 6 6H60z" class="island__flag"/>
+              <text x="68" y="19" class="island__num">IV</text>
+            </svg>
+              <span class="island__label">Island IV</span>
+              <span class="island__name">Robotics Reef</span>
+              <span class="island__desc">A line-following LEGO EV3 robot</span>
+            </a>
+          </li>
+          <li class="islands__item" style="--x: 91%; --y: 62%; --delay: 0.32s" data-reveal>
+            <a class="island" href="#contact">
+            <svg class="island__art" viewBox="0 0 120 80" aria-hidden="true" focusable="false">
+              <ellipse cx="60" cy="56" rx="54" ry="16" class="island__shore"/>
+              <ellipse cx="60" cy="56" rx="44" ry="11" class="island__shore island__shore--inner"/>
+              <path d="M22 56c8-15 22-24 38-24s30 9 38 24z" class="island__land"/>
+              <path d="M60 32V8" class="island__pole"/>
+              <path d="M60 9h22l-6 6 6 6H60z" class="island__flag"/>
+              <text x="68" y="19" class="island__num">V</text>
+            </svg>
+              <span class="island__label">Island V</span>
+              <span class="island__name">Final Port</span>
+              <span class="island__desc">Send me a message</span>
+            </a>
+          </li>
+          </ol>
         </div>
       </div>
     </section>
 
-    <section class="container" aria-labelledby="facts-title">
-      <h2 id="facts-title" class="visually-hidden">Quick facts</h2>
-      <ul class="facts">
-        <li class="fact">
-          <span class="fact__value">665.7<small>/700</small></span>
-          <span class="fact__label">DİM university entrance exam score</span>
-        </li>
-        <li class="fact">
-          <span class="fact__value">Bronze</span>
-          <span class="fact__label">Republic Subject Olympiad, Mathematics (11th grade)</span>
-        </li>
-        <li class="fact">
-          <span class="fact__value">Python &amp; Java</span>
-          <span class="fact__label">Main programming languages</span>
-        </li>
-      </ul>
+    <!-- ===== Treasures (quick facts) ===== -->
+    <section class="section treasures" aria-labelledby="treasures-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Treasure found so far</p>
+          <h2 id="treasures-title" class="section-title">Loot from the <em>voyage</em></h2>
+        </div>
+        <ul class="treasure-list">
+          <li class="treasure card" data-reveal>
+            <span class="treasure__label">Treasure 01</span>
+            <span class="treasure__value">665.7<small>/700</small></span>
+            <span class="treasure__desc">DİM university entrance exam score</span>
+          </li>
+          <li class="treasure card" data-reveal style="--delay: .1s">
+            <span class="treasure__label">Treasure 02</span>
+            <span class="treasure__value">Bronze</span>
+            <span class="treasure__desc">Republic Subject Olympiad, Mathematics (11th grade)</span>
+          </li>
+          <li class="treasure card" data-reveal style="--delay: .2s">
+            <span class="treasure__label">Treasure 03</span>
+            <span class="treasure__value">Python &amp; Java</span>
+            <span class="treasure__desc">Main programming languages</span>
+          </li>
+        </ul>
+      </div>
     </section>
   </main>
 
   <!-- ===== Footer (same on every page) ===== -->
   <footer class="site-footer">
-    <!-- Contact band (same on every page) -->
-    <section class="contact" aria-labelledby="contact-title">
+    <!-- Contact band: the "final port" -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact__beam" aria-hidden="true"></div>
       <div class="container contact__inner">
-        <div class="contact__text">
-          <p class="eyebrow">Contact</p>
+        <div class="contact__text" data-reveal>
+          <p class="eyebrow">Final port &middot; Contact</p>
           <h2 id="contact-title" class="contact__title">
             Got a puzzle worth solving or a project that needs another mind?
             <span class="highlight">My inbox is open.</span>
           </h2>
         </div>
-        <a class="contact__email" href="mailto:oheyderov27141@ada.edu.az">
+        <a class="contact__email" href="mailto:oheyderov27141@ada.edu.az" data-reveal style="--delay: .1s">
           <span class="contact__icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" focusable="false"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.4V17h16V7.4l-7.4 5.3a1 1 0 0 1-1.2 0zM5.7 7l6.3 4.5L18.3 7z"/></svg>
           </span>
@@ -106,6 +251,7 @@
         </a>
       </div>
     </section>
+
     <div class="container site-footer__inner">
       <p>&copy; <span data-year></span> Oruj Heydarov. Built with HTML, CSS &amp; JavaScript for SITE 1101.</p>
       <a class="site-footer__github" href="https://github.com/OrujHeydarov/OrujHeydarov.github.io" target="_blank" rel="noopener" aria-label="View this site's source code on GitHub">
@@ -116,5 +262,6 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/spotlight.js"></script>
 </body>
 </html>

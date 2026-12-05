@@ -318,7 +318,7 @@ if (game && board && typeof TECH_LOGOS !== "undefined") {
 
   function celebrate(pieces) {
     if (reduceMotion) return;
-    const colors = ["#e4572e", "#14213d", "#3776AB", "#E76F00", "#F7DF1E", "#663399"];
+    const colors = ["#8DEEEE", "#B0E0E6", "#F4F7FA", "#3776AB", "#E76F00", "#F7DF1E"];
     for (let i = 0; i < pieces; i++) {
       const piece = document.createElement("span");
       piece.className = "confetti";

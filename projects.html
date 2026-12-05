@@ -3,23 +3,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Oruj Heydarov | Projects</title>
+  <title>Oruj Heydarov | Islands Discovered</title>
   <meta name="description" content="Projects by Oruj Heydarov: logic gates, Hour of Code, and a line-following LEGO EV3 robot.">
+  <meta name="theme-color" content="#071B2B">
+  <script>document.documentElement.classList.add("js");</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/projects.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
+  <!-- Ocean background: faint sea chart + the part revealed by the spotlight (js/spotlight.js) -->
+  <div class="ocean" aria-hidden="true">
+    <div class="ocean__chart"></div>
+    <div class="ocean__reveal"></div>
+  </div>
+  <div class="voyage-progress" aria-hidden="true"></div>
+
   <!-- ===== Header / navigation (same on every page) ===== -->
   <header class="site-header">
     <nav class="nav container" aria-label="Main">
       <a class="nav__brand" href="index.html" aria-label="Oruj Heydarov, home">
-        <span class="nav__logo">OH</span>
-        <span class="nav__name">Oruj Heydarov</span>
+        <svg class="nav__compass" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="20" cy="20" r="13" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="1.5 3"/><path d="M20 4l3.2 12.8L36 20l-12.8 3.2L20 36l-3.2-12.8L4 20l12.8-3.2z" fill="currentColor" fill-opacity=".2" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/><path d="M20 4l3.2 12.8L20 20zM20 36l-3.2-12.8L20 20z" fill="currentColor"/></svg>
+        <span class="nav__name">Oruj Heydarov<small>The Grand Line</small></span>
       </a>
 
       <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
@@ -28,9 +37,9 @@
       </button>
 
       <ul class="nav__menu" id="nav-menu">
-        <li><a class="nav__link" href="index.html">Home</a></li>
-        <li><a class="nav__link" href="about.html">About</a></li>
-        <li><a class="nav__link" href="projects.html" aria-current="page">Projects</a></li>
+        <li><a class="nav__link" href="index.html"><span class="nav__num" aria-hidden="true">01</span>Home</a></li>
+        <li><a class="nav__link" href="about.html"><span class="nav__num" aria-hidden="true">02</span>About</a></li>
+        <li><a class="nav__link" href="projects.html" aria-current="page"><span class="nav__num" aria-hidden="true">03</span>Projects</a></li>
         <li>
           <a class="nav__link nav__github" href="https://github.com/OrujHeydarov/OrujHeydarov.github.io" target="_blank" rel="noopener">
             <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
@@ -42,113 +51,124 @@
   </header>
 
   <main id="main">
-    <!-- ===== Page intro ===== -->
-    <section class="page-intro container">
-      <p class="eyebrow">Projects</p>
-      <h1>Things I've <span class="highlight">built &amp; taught</span></h1>
-      <p class="page-intro__lead">
-        Three team projects from SITE 1101: Principles of Information Systems at ADA University,
-        completed as team leader of Team 63 with Nadir Babazade, Aykhan Alakbarov and Ahmad Abubakirov.
-        Click any image to watch the full video on YouTube.
-      </p>
+    <!-- ===== Page hero ===== -->
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">03 &middot; Projects</p>
+        <h1 class="page-hero__title">Islands <em>discovered</em></h1>
+        <p class="lead">
+          Three team projects from SITE 1101: Principles of Information Systems at ADA University,
+          completed as team leader of Team 63 with Nadir Babazade, Aykhan Alakbarov and Ahmad Abubakirov.
+          Click any image to watch the full video on YouTube.
+        </p>
+      </div>
+      <svg class="page-hero__deco" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="20" cy="20" r="13" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="1.5 3"/><path d="M20 4l3.2 12.8L36 20l-12.8 3.2L20 36l-3.2-12.8L4 20l12.8-3.2z" fill="currentColor" fill-opacity=".2" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/><path d="M20 4l3.2 12.8L20 20zM20 36l-3.2-12.8L20 20z" fill="currentColor"/></svg>
     </section>
 
     <!-- ===== Project list ===== -->
-    <section class="container projects" aria-label="Project list">
+    <section class="container voyage-logs" aria-label="Project list">
 
-      <!-- Project 1 -->
-      <article class="project" aria-labelledby="p1-title">
-        <a class="project__media" href="https://youtu.be/ESB4hRnfdks" target="_blank" rel="noopener">
-          <img src="assets/images/projects/logic-gates.jpg" alt="Hands pressing pushbuttons on a breadboard circuit with transistors and jumper wires" width="480" height="270" loading="lazy">
-          <span class="project__play" aria-hidden="true">▶</span>
-          <span class="visually-hidden">Watch the Project 1 video on YouTube (opens in a new tab)</span>
-        </a>
-        <div class="project__body">
-          <p class="card__tag">Project 01 &middot; Hardware</p>
-          <h2 id="p1-title" class="project__title">How Does Hardware Work? Logic Gates from Transistors</h2>
-          <p>
-            Our team built the basic logic gates (NOT, AND and OR) from scratch on a solderless breadboard,
-            using NPN transistors, resistors, pushbuttons and LEDs. The pushbuttons act as inputs and the LED
-            shows the output. For the bonus task we teamed up with Team 15, combining our components and power
-            rails to build and demonstrate an XOR gate as well.
-          </p>
-          <ul class="tags" aria-label="Tools and topics">
-            <li>Breadboard</li><li>PN2222 transistors</li><li>NOT / AND / OR / XOR</li><li>Video editing</li>
-          </ul>
-          <p class="project__role"><strong>My role:</strong> As team leader I booked our lab sessions, helped assemble and test all four gates,
-            narrated the XOR gate explanation, edited the whole video, and managed the final submission.</p>
-          <a class="btn btn--ghost btn--small" href="https://youtu.be/ESB4hRnfdks" target="_blank" rel="noopener">Watch video<span class="visually-hidden">: Logic Gates project (opens in a new tab)</span></a>
+        <article class="voyage-log" id="logic-gates" aria-labelledby="logic-gates-title">
+          <a class="voyage-log__media frame" href="https://youtu.be/ESB4hRnfdks" target="_blank" rel="noopener" data-reveal>
+            <img src="assets/images/projects/logic-gates.jpg" alt="Hands pressing pushbuttons on a breadboard circuit with transistors and jumper wires" width="480" height="270" loading="lazy">
+            <span class="voyage-log__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+            <span class="visually-hidden">Watch the How Does Hardware Work? Logic Gates from Transistors video on YouTube (opens in a new tab)</span>
+          </a>
+          <div class="voyage-log__body" data-reveal style="--delay: .1s">
+            <p class="voyage-log__label"><span>Island II</span> Hardware</p>
+            <h2 id="logic-gates-title" class="voyage-log__title">How Does Hardware Work? Logic Gates from Transistors</h2>
+            <p>Our team built the basic logic gates (NOT, AND and OR) from scratch on a solderless breadboard, using NPN transistors, resistors, pushbuttons and LEDs. The pushbuttons act as inputs and the LED shows the output. For the bonus task we teamed up with Team 15, combining our components and power rails to build and demonstrate an XOR gate as well.</p>
+            <ul class="tags" aria-label="Tools and topics"><li>Breadboard</li><li>PN2222 transistors</li><li>NOT / AND / OR / XOR</li><li>Video editing</li></ul>
+            <div class="voyage-log__role"><strong>My role:</strong> As team leader I booked our lab sessions, helped assemble and test all four gates, narrated the XOR gate explanation, edited the whole video, and managed the final submission.</div>
+            <a class="btn btn--ghost btn--small" href="https://youtu.be/ESB4hRnfdks" target="_blank" rel="noopener">Watch the voyage <span class="btn__arrow" aria-hidden="true">&rarr;</span><span class="visually-hidden">: How Does Hardware Work? Logic Gates from Transistors (opens in a new tab)</span></a>
+          </div>
+        </article>
+
+        <article class="voyage-log voyage-log--flip" id="hour-of-ai" aria-labelledby="hour-of-ai-title">
+          <a class="voyage-log__media frame" href="https://youtu.be/H65T4z4CTLE" target="_blank" rel="noopener" data-reveal>
+            <img src="assets/images/projects/hour-of-ai.jpg" alt="Oruj and teammates on the day of the Hour of AI event at School No. 7" width="480" height="270" loading="lazy">
+            <span class="voyage-log__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+            <span class="visually-hidden">Watch the Hour of Code (Hour of AI) video on YouTube (opens in a new tab)</span>
+          </a>
+          <div class="voyage-log__body" data-reveal style="--delay: .1s">
+            <p class="voyage-log__label"><span>Island III</span> Teaching</p>
+            <h2 id="hour-of-ai-title" class="voyage-log__title">Hour of Code (Hour of AI)</h2>
+            <p>Our team organized and ran an Hour of Code session (now called Hour of AI) at Lachin District Secondary General Education School No. 7 in Umid Settlement, Garadagh District, Baku. We introduced 22 students to ADA University, taught them coding through the Bug Arena activity, answered their questions about university life, and presented certificates at the end.</p>
+            <ul class="tags" aria-label="Tools and topics"><li>Bug Arena</li><li>Teaching</li><li>Community outreach</li><li>22 participants</li></ul>
+            <div class="voyage-log__role"><strong>My role:</strong> As group leader I registered our event for Hour of AI, introduced the university, taught coding at Bug Arena, and edited the video.</div>
+            <a class="btn btn--ghost btn--small" href="https://youtu.be/H65T4z4CTLE" target="_blank" rel="noopener">Watch the voyage <span class="btn__arrow" aria-hidden="true">&rarr;</span><span class="visually-hidden">: Hour of Code (Hour of AI) (opens in a new tab)</span></a>
+          </div>
+        </article>
+
+        <article class="voyage-log" id="robotics" aria-labelledby="robotics-title">
+          <a class="voyage-log__media frame" href="https://youtu.be/jecqkfXiu6M" target="_blank" rel="noopener" data-reveal>
+            <img src="assets/images/projects/robotics.jpg" alt="A LEGO Mindstorms EV3 robot on a black tape line track on the floor" width="480" height="270" loading="lazy">
+            <span class="voyage-log__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+            <span class="visually-hidden">Watch the Beyond the Lines: An Autonomous LEGO Robot video on YouTube (opens in a new tab)</span>
+          </a>
+          <div class="voyage-log__body" data-reveal style="--delay: .1s">
+            <p class="voyage-log__label"><span>Island IV</span> Robotics</p>
+            <h2 id="robotics-title" class="voyage-log__title">Beyond the Lines: An Autonomous LEGO Robot</h2>
+            <p>We programmed a LEGO Mindstorms EV3 robot to follow a predefined line on the floor on its own. Our JavaScript program (MakeCode for EV3) first calibrates the color sensor on white and black, then steers along the edge of the line. At a junction it switches to the gyro sensor to drive straight, and it stops automatically if it loses the line.</p>
+            <ul class="tags" aria-label="Tools and topics"><li>LEGO Mindstorms EV3</li><li>JavaScript</li><li>Color &amp; gyro sensors</li><li>Debugging</li></ul>
+            <div class="voyage-log__role"><strong>My role:</strong> I improved the code together with Ahmad Abubakirov, adjusted the robot to match it, fixed the cable connections and the placement of the color and gyro sensors, and edited the video.<br><strong>Challenge:</strong> Our first robot had hardware faults that delayed two sessions. After switching robots, we confirmed the problem was the robot, not our program.</div>
+            <a class="btn btn--ghost btn--small" href="https://youtu.be/jecqkfXiu6M" target="_blank" rel="noopener">Watch the voyage <span class="btn__arrow" aria-hidden="true">&rarr;</span><span class="visually-hidden">: Beyond the Lines: An Autonomous LEGO Robot (opens in a new tab)</span></a>
+          </div>
+        </article>
+    </section>
+
+    <!-- ===== The crew ===== -->
+    <section class="section crew" aria-labelledby="crew-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">The crew</p>
+          <h2 id="crew-title" class="section-title">Team <em>63</em></h2>
+          <p class="lead">No island was reached alone. Here is who did what across the three voyages, based on our team reports.</p>
         </div>
-      </article>
-
-      <!-- Project 2 -->
-      <article class="project" aria-labelledby="p2-title">
-        <a class="project__media" href="https://youtu.be/H65T4z4CTLE" target="_blank" rel="noopener">
-          <img src="assets/images/projects/hour-of-ai.jpg" alt="Oruj and teammates on the day of the Hour of AI event at School No. 7" width="480" height="270" loading="lazy">
-          <span class="project__play" aria-hidden="true">▶</span>
-          <span class="visually-hidden">Watch the Hour of Code video on YouTube (opens in a new tab)</span>
-        </a>
-        <div class="project__body">
-          <p class="card__tag">Project 02 &middot; Teaching</p>
-          <h2 id="p2-title" class="project__title">Hour of Code (Hour of AI)</h2>
-          <p>
-            Our team organized and ran an Hour of Code session (now called Hour of AI) at Lachin District
-            Secondary General Education School No. 7 in Umid Settlement, Garadagh District, Baku.
-            We introduced 22 students to ADA University, taught them coding through the Bug Arena activity,
-            answered their questions about university life, and presented certificates at the end.
-          </p>
-          <ul class="tags" aria-label="Tools and topics">
-            <li>Bug Arena</li><li>Teaching</li><li>Community outreach</li><li>22 participants</li>
-          </ul>
-          <p class="project__role"><strong>My role:</strong> As group leader I registered our event for Hour of AI, introduced the university,
-            taught coding at Bug Arena, and edited the video.</p>
-          <a class="btn btn--ghost btn--small" href="https://youtu.be/H65T4z4CTLE" target="_blank" rel="noopener">Watch video<span class="visually-hidden">: Hour of Code project (opens in a new tab)</span></a>
-        </div>
-      </article>
-
-      <!-- Project 3 -->
-      <article class="project" aria-labelledby="p3-title">
-        <a class="project__media" href="https://youtu.be/jecqkfXiu6M" target="_blank" rel="noopener">
-          <img src="assets/images/projects/robotics.jpg" alt="A LEGO Mindstorms EV3 robot on a black tape line track on the floor" width="480" height="270" loading="lazy">
-          <span class="project__play" aria-hidden="true">▶</span>
-          <span class="visually-hidden">Watch the Robotics video on YouTube (opens in a new tab)</span>
-        </a>
-        <div class="project__body">
-          <p class="card__tag">Project 03 &middot; Robotics</p>
-          <h2 id="p3-title" class="project__title">Beyond the Lines: An Autonomous LEGO Robot</h2>
-          <p>
-            We programmed a LEGO Mindstorms EV3 robot to follow a predefined line on the floor on its own.
-            Our JavaScript program (MakeCode for EV3) first calibrates the color sensor on white and black,
-            then steers along the edge of the line. At a junction it switches to the gyro sensor
-            to drive straight, and it stops automatically if it loses the line.
-          </p>
-          <ul class="tags" aria-label="Tools and topics">
-            <li>LEGO Mindstorms EV3</li><li>JavaScript</li><li>Color &amp; gyro sensors</li><li>Debugging</li>
-          </ul>
-          <p class="project__role"><strong>My role:</strong> I improved the code together with Ahmad Abubakirov, adjusted the robot to match it,
-            fixed the cable connections and the placement of the color and gyro sensors, and edited the video.
-            <br><strong>Challenge:</strong> Our first robot had hardware faults that delayed two sessions. After switching
-            robots, we confirmed the problem was the robot, not our program.</p>
-          <a class="btn btn--ghost btn--small" href="https://youtu.be/jecqkfXiu6M" target="_blank" rel="noopener">Watch video<span class="visually-hidden">: Robotics project (opens in a new tab)</span></a>
-        </div>
-      </article>
-
+        <ul class="crew-list">
+          <li class="crew-card card" data-reveal style="--delay: 0.00s">
+            <span class="crew-card__avatar" aria-hidden="true">OH</span>
+            <h3 class="crew-card__name">Oruj Heydarov</h3>
+            <p class="crew-card__role">Captain &middot; team leader</p>
+            <ul class="crew-card__list"><li>Booked lab sessions and registered the Hour of AI event</li><li>Narrated the XOR gate and edited all three videos</li><li>Improved the robot code and fixed its sensors and cables</li></ul>
+          </li>
+          <li class="crew-card card" data-reveal style="--delay: 0.08s">
+            <span class="crew-card__avatar" aria-hidden="true">NB</span>
+            <h3 class="crew-card__name">Nadir Babazade</h3>
+            <p class="crew-card__role">Navigator &middot; organizer &amp; camera</p>
+            <ul class="crew-card__list"><li>Led the AND gate wiring and filmed the lab work</li><li>Coordinated with the school and organized the visit</li><li>Wrote the first draft of the robot code with Aykhan</li></ul>
+          </li>
+          <li class="crew-card card" data-reveal style="--delay: 0.16s">
+            <span class="crew-card__avatar" aria-hidden="true">AA</span>
+            <h3 class="crew-card__name">Aykhan Alakbarov</h3>
+            <p class="crew-card__role">Voice of the crew &middot; presenter</p>
+            <ul class="crew-card__list"><li>Presented and explained the NOT, AND and OR gates</li><li>Recorded the Hour of AI video and its voice-over</li><li>Co-wrote the robot code draft and explained it on camera</li></ul>
+          </li>
+          <li class="crew-card card" data-reveal style="--delay: 0.24s">
+            <span class="crew-card__avatar" aria-hidden="true">AB</span>
+            <h3 class="crew-card__name">Ahmad Abubakirov</h3>
+            <p class="crew-card__role">Shipwright &middot; builder &amp; tester</p>
+            <ul class="crew-card__list"><li>Researched and built the bonus XOR gate</li><li>Taught coding at Bug Arena and printed certificates</li><li>Improved the robot code and tested it on the path</li></ul>
+          </li>
+        </ul>
+      </div>
     </section>
   </main>
 
   <!-- ===== Footer (same on every page) ===== -->
   <footer class="site-footer">
-    <!-- Contact band (same on every page) -->
-    <section class="contact" aria-labelledby="contact-title">
+    <!-- Contact band: the "final port" -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact__beam" aria-hidden="true"></div>
       <div class="container contact__inner">
-        <div class="contact__text">
-          <p class="eyebrow">Contact</p>
+        <div class="contact__text" data-reveal>
+          <p class="eyebrow">Final port &middot; Contact</p>
           <h2 id="contact-title" class="contact__title">
             Got a puzzle worth solving or a project that needs another mind?
             <span class="highlight">My inbox is open.</span>
           </h2>
         </div>
-        <a class="contact__email" href="mailto:oheyderov27141@ada.edu.az">
+        <a class="contact__email" href="mailto:oheyderov27141@ada.edu.az" data-reveal style="--delay: .1s">
           <span class="contact__icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" focusable="false"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.4V17h16V7.4l-7.4 5.3a1 1 0 0 1-1.2 0zM5.7 7l6.3 4.5L18.3 7z"/></svg>
           </span>
@@ -157,6 +177,7 @@
         </a>
       </div>
     </section>
+
     <div class="container site-footer__inner">
       <p>&copy; <span data-year></span> Oruj Heydarov. Built with HTML, CSS &amp; JavaScript for SITE 1101.</p>
       <a class="site-footer__github" href="https://github.com/OrujHeydarov/OrujHeydarov.github.io" target="_blank" rel="noopener" aria-label="View this site's source code on GitHub">
@@ -167,5 +188,6 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/spotlight.js"></script>
 </body>
 </html>
