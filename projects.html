@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oruj Heydarov | Projects</title>
+  <meta name="description" content="Projects by Oruj Heydarov: logic gates, Hour of Code, and a line-following LEGO EV3 robot.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/projects.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===== Header / navigation (same on every page) ===== -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a class="nav__brand" href="index.html" aria-label="Oruj Heydarov, home">
+        <span class="nav__logo">OH</span>
+        <span class="nav__name">Oruj Heydarov</span>
+      </a>
+
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+        <span class="visually-hidden">Open menu</span>
+        <span class="nav__bar" aria-hidden="true"></span>
+      </button>
+
+      <ul class="nav__menu" id="nav-menu">
+        <li><a class="nav__link" href="index.html">Home</a></li>
+        <li><a class="nav__link" href="about.html">About</a></li>
+        <li><a class="nav__link" href="projects.html" aria-current="page">Projects</a></li>
+        <li>
+          <a class="nav__link nav__github" href="https://github.com/OrujHeydarov/OrujHeydarov.github.io" target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            <span>GitHub</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ===== Page intro ===== -->
+    <section class="page-intro container">
+      <p class="eyebrow">Projects</p>
+      <h1>Things I've <span class="highlight">built &amp; taught</span></h1>
+      <p class="page-intro__lead">
+        Three team projects from SITE 1101: Principles of Information Systems at ADA University,
+        completed as team leader of Team 63 with Nadir Babazade, Aykhan Alakbarov and Ahmad Abubakirov.
+        Click any image to watch the full video on YouTube.
+      </p>
+    </section>
+
+    <!-- ===== Project list ===== -->
+    <section class="container projects" aria-label="Project list">
+
+      <!-- Project 1 -->
+      <article class="project" aria-labelledby="p1-title">
+        <a class="project__media" href="https://youtu.be/ESB4hRnfdks" target="_blank" rel="noopener">
+          <img src="assets/images/projects/logic-gates.jpg" alt="Hands pressing pushbuttons on a breadboard circuit with transistors and jumper wires" width="480" height="270" loading="lazy">
+          <span class="project__play" aria-hidden="true">▶</span>
+          <span class="visually-hidden">Watch the Project 1 video on YouTube (opens in a new tab)</span>
+        </a>
+        <div class="project__body">
+          <p class="card__tag">Project 01 &middot; Hardware</p>
+          <h2 id="p1-title" class="project__title">How Does Hardware Work? Logic Gates from Transistors</h2>
+          <p>
+            Our team built the basic logic gates (NOT, AND and OR) from scratch on a solderless breadboard,
+            using NPN transistors, resistors, pushbuttons and LEDs. The pushbuttons act as inputs and the LED
+            shows the output. For the bonus task we teamed up with Team 15, combining our components and power
+            rails to build and demonstrate an XOR gate as well.
+          </p>
+          <ul class="tags" aria-label="Tools and topics">
+            <li>Breadboard</li><li>PN2222 transistors</li><li>NOT / AND / OR / XOR</li><li>Video editing</li>
+          </ul>
+          <p class="project__role"><strong>My role:</strong> As team leader I booked our lab sessions, helped assemble and test all four gates,
+            narrated the XOR gate explanation, edited the whole video, and managed the final submission.</p>
+          <a class="btn btn--ghost btn--small" href="https://youtu.be/ESB4hRnfdks" target="_blank" rel="noopener">Watch video<span class="visually-hidden">: Logic Gates project (opens in a new tab)</span></a>
+        </div>
+      </article>
+
+      <!-- Project 2 -->
+      <article class="project" aria-labelledby="p2-title">
+        <a class="project__media" href="https://youtu.be/H65T4z4CTLE" target="_blank" rel="noopener">
+          <img src="assets/images/projects/hour-of-ai.jpg" alt="Oruj and teammates on the day of the Hour of AI event at School No. 7" width="480" height="270" loading="lazy">
+          <span class="project__play" aria-hidden="true">▶</span>
+          <span class="visually-hidden">Watch the Hour of Code video on YouTube (opens in a new tab)</span>
+        </a>
+        <div class="project__body">
+          <p class="card__tag">Project 02 &middot; Teaching</p>
+          <h2 id="p2-title" class="project__title">Hour of Code (Hour of AI)</h2>
+          <p>
+            Our team organized and ran an Hour of Code session (now called Hour of AI) at Lachin District
+            Secondary General Education School No. 7 in Umid Settlement, Garadagh District, Baku.
+            We introduced 22 students to ADA University, taught them coding through the Bug Arena activity,
+            answered their questions about university life, and presented certificates at the end.
+          </p>
+          <ul class="tags" aria-label="Tools and topics">
+            <li>Bug Arena</li><li>Teaching</li><li>Community outreach</li><li>22 participants</li>
+          </ul>
+          <p class="project__role"><strong>My role:</strong> As group leader I registered our event for Hour of AI, introduced the university,
+            taught coding at Bug Arena, and edited the video.</p>
+          <a class="btn btn--ghost btn--small" href="https://youtu.be/H65T4z4CTLE" target="_blank" rel="noopener">Watch video<span class="visually-hidden">: Hour of Code project (opens in a new tab)</span></a>
+        </div>
+      </article>
+
+      <!-- Project 3 -->
+      <article class="project" aria-labelledby="p3-title">
+        <a class="project__media" href="https://youtu.be/jecqkfXiu6M" target="_blank" rel="noopener">
+          <img src="assets/images/projects/robotics.jpg" alt="A LEGO Mindstorms EV3 robot on a black tape line track on the floor" width="480" height="270" loading="lazy">
+          <span class="project__play" aria-hidden="true">▶</span>
+          <span class="visually-hidden">Watch the Robotics video on YouTube (opens in a new tab)</span>
+        </a>
+        <div class="project__body">
+          <p class="card__tag">Project 03 &middot; Robotics</p>
+          <h2 id="p3-title" class="project__title">Beyond the Lines: An Autonomous LEGO Robot</h2>
+          <p>
+            We programmed a LEGO Mindstorms EV3 robot to follow a predefined line on the floor on its own.
+            Our JavaScript program (MakeCode for EV3) first calibrates the color sensor on white and black,
+            then steers along the edge of the line. At a junction it switches to the gyro sensor
+            to drive straight, and it stops automatically if it loses the line.
+          </p>
+          <ul class="tags" aria-label="Tools and topics">
+            <li>LEGO Mindstorms EV3</li><li>JavaScript</li><li>Color &amp; gyro sensors</li><li>Debugging</li>
+          </ul>
+          <p class="project__role"><strong>My role:</strong> I improved the code together with Ahmad Abubakirov, adjusted the robot to match it,
+            fixed the cable connections and the placement of the color and gyro sensors, and edited the video.
+            <br><strong>Challenge:</strong> Our first robot had hardware faults that delayed two sessions. After switching
+            robots, we confirmed the problem was the robot, not our program.</p>
+          <a class="btn btn--ghost btn--small" href="https://youtu.be/jecqkfXiu6M" target="_blank" rel="noopener">Watch video<span class="visually-hidden">: Robotics project (opens in a new tab)</span></a>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <!-- ===== Footer (same on every page) ===== -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>&copy; <span data-year></span> Oruj Heydarov. Built with HTML, CSS &amp; JavaScript for SITE 1101.</p>
+      <a class="site-footer__github" href="https://github.com/OrujHeydarov/OrujHeydarov.github.io" target="_blank" rel="noopener" aria-label="View this site's source code on GitHub">
+        <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        <span>Source on GitHub</span>
+      </a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oruj Heydarov | About</title>
+  <meta name="description" content="About Oruj Heydarov: background, qualifications, skills and interests.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/about.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===== Header / navigation (same on every page) ===== -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a class="nav__brand" href="index.html" aria-label="Oruj Heydarov, home">
+        <span class="nav__logo">OH</span>
+        <span class="nav__name">Oruj Heydarov</span>
+      </a>
+
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+        <span class="visually-hidden">Open menu</span>
+        <span class="nav__bar" aria-hidden="true"></span>
+      </button>
+
+      <ul class="nav__menu" id="nav-menu">
+        <li><a class="nav__link" href="index.html">Home</a></li>
+        <li><a class="nav__link" href="about.html" aria-current="page">About</a></li>
+        <li><a class="nav__link" href="projects.html">Projects</a></li>
+        <li>
+          <a class="nav__link nav__github" href="https://github.com/OrujHeydarov/OrujHeydarov.github.io" target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            <span>GitHub</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ===== Page intro ===== -->
+    <section class="page-intro container">
+      <p class="eyebrow">About me</p>
+      <h1>Background, skills &amp; <span class="highlight">interests</span></h1>
+      <p class="page-intro__lead">
+        I am a Computer Science student at ADA University's School of IT and Engineering (Class of 2030).
+        My background is in mathematics, and I enjoy learning new skills, exploring innovative ideas,
+        and challenging myself. My goal is to become a skilled software developer.
+      </p>
+    </section>
+
+    <!-- ===== Education & achievements ===== -->
+    <section class="container about-section" aria-labelledby="background-title">
+      <h2 id="background-title" class="section-title"><span class="section-title__num">01</span> Background &amp; qualifications</h2>
+
+      <div class="cards-2">
+        <article class="card">
+          <p class="card__tag">Education</p>
+          <h3>ADA University</h3>
+          <p class="card__meta">School of IT and Engineering</p>
+          <p>Computer Science &middot; Class of 2030</p>
+        </article>
+
+        <article class="card">
+          <p class="card__tag">Achievements</p>
+          <ul class="achievements">
+            <li>
+              <span class="achievements__badge achievements__badge--bronze" aria-hidden="true">III</span>
+              <div>
+                <h3>Republic Subject Olympiad: Mathematics</h3>
+                <p>Bronze medal, 11th grade</p>
+              </div>
+            </li>
+            <li>
+              <span class="achievements__badge" aria-hidden="true">%</span>
+              <div>
+                <h3>State Examination Center (DİM)</h3>
+                <p>665.7 / 700 on the university entrance exam</p>
+              </div>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Skills: small "unlock the skill tree" game ===== -->
+    <section class="container about-section" aria-labelledby="skills-title">
+      <h2 id="skills-title" class="section-title"><span class="section-title__num">02</span> Skills</h2>
+
+      <div class="skill-game" data-skill-game>
+        <div class="skill-game__hud">
+          <p class="skill-game__hint">Click a level to unlock its skills.</p>
+          <div class="skill-game__progress">
+            <span>Unlocked <strong data-unlocked-count>0</strong>/<span data-total-count>3</span></span>
+            <div class="progress-bar" aria-hidden="true"><div class="progress-bar__fill" data-progress-fill></div></div>
+          </div>
+        </div>
+
+        <div class="skill-levels">
+          <article class="skill-level">
+            <button class="skill-level__head" type="button" aria-expanded="true" aria-controls="skills-1">
+              <span class="skill-level__num">LVL 1</span>
+              <span class="skill-level__name">Programming</span>
+              <span class="skill-level__state" aria-hidden="true"></span>
+            </button>
+            <ul class="skill-level__list" id="skills-1">
+              <li>Python</li>
+              <li>Java</li>
+              <li>Object-Oriented Programming (OOP)</li>
+            </ul>
+          </article>
+
+          <article class="skill-level">
+            <button class="skill-level__head" type="button" aria-expanded="true" aria-controls="skills-2">
+              <span class="skill-level__num">LVL 2</span>
+              <span class="skill-level__name">Problem solving</span>
+              <span class="skill-level__state" aria-hidden="true"></span>
+            </button>
+            <ul class="skill-level__list" id="skills-2">
+              <li>Algorithmic Thinking</li>
+              <li>Mathematical Reasoning</li>
+              <li>Logical Reasoning</li>
+              <li>Mathematics &amp; Olympiad-Level Problem Solving</li>
+            </ul>
+          </article>
+
+          <article class="skill-level">
+            <button class="skill-level__head" type="button" aria-expanded="true" aria-controls="skills-3">
+              <span class="skill-level__num">LVL 3</span>
+              <span class="skill-level__name">Personal strengths</span>
+              <span class="skill-level__state" aria-hidden="true"></span>
+            </button>
+            <ul class="skill-level__list" id="skills-3">
+              <li>Analytical Thinking</li>
+              <li>Critical Thinking</li>
+              <li>Fast Learning</li>
+              <li>Attention to Detail</li>
+            </ul>
+          </article>
+        </div>
+
+        <p class="skill-game__done" data-skill-message role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- ===== Interests & activities ===== -->
+    <section class="container about-section" aria-labelledby="interests-title">
+      <h2 id="interests-title" class="section-title"><span class="section-title__num">03</span> Interests &amp; activities</h2>
+      <ul class="chips">
+        <li class="chip">Technology &amp; Innovation</li>
+        <li class="chip">Mathematics &amp; Problem Solving</li>
+        <li class="chip">Fitness &amp; Strength Training</li>
+        <li class="chip">Sports &amp; Physical Activities</li>
+        <li class="chip">Marvel Universe &amp; Superheroes</li>
+        <li class="chip">Anime &amp; Manga</li>
+        <li class="chip">Movies &amp; Cinema</li>
+      </ul>
+    </section>
+
+    <section class="container about-cta">
+      <p>Want to see what I've worked on?</p>
+      <a class="btn btn--primary" href="projects.html">View my projects</a>
+    </section>
+  </main>
+
+  <!-- ===== Footer (same on every page) ===== -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>&copy; <span data-year></span> Oruj Heydarov. Built with HTML, CSS &amp; JavaScript for SITE 1101.</p>
+      <a class="site-footer__github" href="https://github.com/OrujHeydarov/OrujHeydarov.github.io" target="_blank" rel="noopener" aria-label="View this site's source code on GitHub">
+        <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        <span>Source on GitHub</span>
+      </a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/about.js"></script>
+</body>
+</html>
