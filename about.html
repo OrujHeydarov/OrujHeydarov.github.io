@@ -87,63 +87,82 @@
       </div>
     </section>
 
-    <!-- ===== Skills: small "unlock the skill tree" game ===== -->
+    <!-- ===== Skills: catch-the-logos game (3 levels) =====
+         Each cleared level unlocks one skill group (level 1 -> group 1, ...).
+         All groups start hidden (also without JavaScript); js/about.js shows
+         the groups for the levels the visitor has completed (saved in localStorage). -->
     <section class="container about-section" aria-labelledby="skills-title">
       <h2 id="skills-title" class="section-title"><span class="section-title__num">02</span> Skills</h2>
 
-      <div class="skill-game" data-skill-game>
-        <div class="skill-game__hud">
-          <p class="skill-game__hint">Click a level to unlock its skills.</p>
-          <div class="skill-game__progress">
-            <span>Unlocked <strong data-unlocked-count>0</strong>/<span data-total-count>3</span></span>
+      <div class="logo-game" data-logo-game hidden>
+        <div class="logo-game__hud">
+          <div class="logo-game__level">
+            <span>Level <strong data-level>1</strong>/<span data-level-total>3</span></span>
+            <ol class="level-steps" data-level-steps aria-hidden="true"></ol>
+          </div>
+          <div class="logo-game__score">
+            <span>Caught <strong data-score>0</strong>/<span data-goal>10</span></span>
             <div class="progress-bar" aria-hidden="true"><div class="progress-bar__fill" data-progress-fill></div></div>
+          </div>
+          <div class="logo-game__lives" data-lives>
+            <span class="visually-hidden" data-lives-text>3 lives left</span>
           </div>
         </div>
 
-        <div class="skill-levels">
-          <article class="skill-level">
-            <button class="skill-level__head" type="button" aria-expanded="true" aria-controls="skills-1">
-              <span class="skill-level__num">LVL 1</span>
-              <span class="skill-level__name">Programming</span>
-              <span class="skill-level__state" aria-hidden="true"></span>
-            </button>
-            <ul class="skill-level__list" id="skills-1">
-              <li>Python</li>
-              <li>Java</li>
-              <li>Object-Oriented Programming (OOP)</li>
+        <div class="logo-game__field" data-field tabindex="0"
+             aria-label="Game area. Use the up and down arrow keys to move the catcher.">
+          <div class="logo-game__catcher" data-catcher aria-hidden="true"><span>{ }</span></div>
+          <p class="logo-game__level-banner" data-level-banner aria-hidden="true"></p>
+
+          <div class="logo-game__overlay" data-overlay>
+            <p class="logo-game__title" data-overlay-title>Clear 3 levels to unlock my skills</p>
+            <p class="logo-game__text" data-overlay-text>Catch 10 logos per level. Tap a lane or use <kbd>↑</kbd> <kbd>↓</kbd>. Miss 3 and it's game over.</p>
+            <button class="btn btn--primary" type="button" data-start>Start level 1</button>
+          </div>
+        </div>
+
+        <p class="visually-hidden" role="status" aria-live="polite" data-announcer></p>
+      </div>
+
+      <noscript>
+        <p class="skills-board__hint">Turn on JavaScript to play the game and unlock my skills.</p>
+      </noscript>
+
+      <div class="skills-board" id="skills-board" data-skills-board>
+        <p class="skills-board__banner" data-skills-banner hidden></p>
+
+        <div class="skill-groups">
+          <article class="skill-group" data-skill-group="1" hidden>
+            <h3 class="skill-group__title"><span class="skill-group__lvl">LVL 1</span> Programming</h3>
+            <ul class="skill-tiles">
+              <li class="skill-tile"><span class="skill-tile__icon" data-logo="Python" aria-hidden="true">Py</span>Python</li>
+              <li class="skill-tile"><span class="skill-tile__icon" data-logo="Java" aria-hidden="true">J</span>Java</li>
+              <li class="skill-tile"><span class="skill-tile__icon" aria-hidden="true">{ }</span>Object-Oriented Programming (OOP)</li>
             </ul>
           </article>
 
-          <article class="skill-level">
-            <button class="skill-level__head" type="button" aria-expanded="true" aria-controls="skills-2">
-              <span class="skill-level__num">LVL 2</span>
-              <span class="skill-level__name">Problem solving</span>
-              <span class="skill-level__state" aria-hidden="true"></span>
-            </button>
-            <ul class="skill-level__list" id="skills-2">
-              <li>Algorithmic Thinking</li>
-              <li>Mathematical Reasoning</li>
-              <li>Logical Reasoning</li>
-              <li>Mathematics &amp; Olympiad-Level Problem Solving</li>
+          <article class="skill-group" data-skill-group="2" hidden>
+            <h3 class="skill-group__title"><span class="skill-group__lvl">LVL 2</span> Problem solving</h3>
+            <ul class="skill-tiles">
+              <li class="skill-tile"><span class="skill-tile__icon" aria-hidden="true">f(x)</span>Algorithmic Thinking</li>
+              <li class="skill-tile"><span class="skill-tile__icon" aria-hidden="true">∑</span>Mathematical Reasoning</li>
+              <li class="skill-tile"><span class="skill-tile__icon" aria-hidden="true">∧∨</span>Logical Reasoning</li>
+              <li class="skill-tile"><span class="skill-tile__icon" aria-hidden="true">π</span>Mathematics &amp; Olympiad-Level Problem Solving</li>
             </ul>
           </article>
 
-          <article class="skill-level">
-            <button class="skill-level__head" type="button" aria-expanded="true" aria-controls="skills-3">
-              <span class="skill-level__num">LVL 3</span>
-              <span class="skill-level__name">Personal strengths</span>
-              <span class="skill-level__state" aria-hidden="true"></span>
-            </button>
-            <ul class="skill-level__list" id="skills-3">
-              <li>Analytical Thinking</li>
-              <li>Critical Thinking</li>
-              <li>Fast Learning</li>
-              <li>Attention to Detail</li>
+          <article class="skill-group" data-skill-group="3" hidden>
+            <h3 class="skill-group__title"><span class="skill-group__lvl">LVL 3</span> Personal strengths</h3>
+            <ul class="skill-tiles">
+              <li class="skill-tile"><span class="skill-tile__icon" aria-hidden="true">Δ</span>Analytical Thinking</li>
+              <li class="skill-tile"><span class="skill-tile__icon" aria-hidden="true">?!</span>Critical Thinking</li>
+              <li class="skill-tile"><span class="skill-tile__icon" aria-hidden="true">»</span>Fast Learning</li>
+              <li class="skill-tile"><span class="skill-tile__icon" aria-hidden="true">◎</span>Attention to Detail</li>
             </ul>
           </article>
         </div>
 
-        <p class="skill-game__done" data-skill-message role="status" aria-live="polite"></p>
+        <p class="skills-board__hint" data-skills-hint hidden></p>
       </div>
     </section>
 
@@ -169,6 +188,25 @@
 
   <!-- ===== Footer (same on every page) ===== -->
   <footer class="site-footer">
+    <!-- Contact band (same on every page) -->
+    <section class="contact" aria-labelledby="contact-title">
+      <div class="container contact__inner">
+        <div class="contact__text">
+          <p class="eyebrow">Contact</p>
+          <h2 id="contact-title" class="contact__title">
+            Got a puzzle worth solving or a project that needs another mind?
+            <span class="highlight">My inbox is open.</span>
+          </h2>
+        </div>
+        <a class="contact__email" href="mailto:oheyderov27141@ada.edu.az">
+          <span class="contact__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.4V17h16V7.4l-7.4 5.3a1 1 0 0 1-1.2 0zM5.7 7l6.3 4.5L18.3 7z"/></svg>
+          </span>
+          <span class="contact__address">oheyderov27141@<wbr>ada.edu.az</span>
+          <span class="visually-hidden">(send me an email)</span>
+        </a>
+      </div>
+    </section>
     <div class="container site-footer__inner">
       <p>&copy; <span data-year></span> Oruj Heydarov. Built with HTML, CSS &amp; JavaScript for SITE 1101.</p>
       <a class="site-footer__github" href="https://github.com/OrujHeydarov/OrujHeydarov.github.io" target="_blank" rel="noopener" aria-label="View this site's source code on GitHub">
@@ -179,6 +217,7 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/tech-logos.js"></script>
   <script src="js/about.js"></script>
 </body>
 </html>

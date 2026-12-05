@@ -10,13 +10,15 @@ It presents who I am, my background and skills, and three team projects from the
 | Page | File | Contents |
 |------|------|----------|
 | Home | `index.html` | Profile photo, personal introduction, quick facts |
-| About | `about.html` | Education, achievements, skills (interactive "unlock" game), interests |
+| About | `about.html` | Education, achievements, skills (unlocked by a logo-catching game), interests |
 | Projects | `projects.html` | Logic Gates, Hour of Code (Hour of AI), and LEGO EV3 Robotics projects with videos |
 
 ## Features
 
 - Responsive layout for desktop, tablet, and mobile, with a collapsible navigation menu
-- Gamified skills section on the About page: click each level to unlock it and fill the progress bar
+- Gamified skills section on the About page: 3 levels (10 programming-language logos each, 3 lives per level,
+  retry a lost level). Each cleared level unlocks one skill group, and progress is saved in the browser
+  (localStorage), so unlocked skills stay visible after a refresh. Playable with the keyboard (↑ ↓ / W S) or by tapping a lane
 - Accessibility basics: semantic HTML, skip link, keyboard-friendly menu, visible focus outlines,
   alt text on every image, WCAG AA color contrast, and support for reduced-motion settings
 - Built with plain HTML, CSS, and JavaScript, so there are no frameworks and no build step
@@ -34,7 +36,8 @@ OrujHeydarov.github.io/
 │   └── projects.css        # Projects page styles
 ├── js/
 │   ├── main.js             # Mobile menu and footer year (every page)
-│   └── about.js            # Skill-unlock game (About page)
+│   ├── tech-logos.js       # Logo data for the game (Simple Icons, CC0)
+│   └── about.js            # Logo-catching game and skills reveal (About page)
 ├── assets/images/
 │   ├── profile.jpg         # Profile photo
 │   └── projects/           # Project images (frames from the project videos)
@@ -73,5 +76,6 @@ The projects were completed with Team 63: Nadir Babazade, Aykhan Alakbarov, and 
 
 - Fonts: [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk) and [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) via Google Fonts
 - GitHub icon: [GitHub Octicons](https://github.com/primer/octicons)
+- Technology logos in the game: [Simple Icons](https://simpleicons.org) (CC0)
 
 © 2026 Oruj Heydarov
