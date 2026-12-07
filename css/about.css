@@ -1,6 +1,6 @@
 /* =========================================================
    About page — "The Captain's Log"
-   1. Log timeline   2. Skills game (sea trial)   3. Skills board
+   1. Log timeline   1b. Academic distinctions   2. Skills game (sea trial)   3. Skills board
    4. Interest chips   5. Next island
    (Class names in sections 2–3 are used by js/about.js.)
    ========================================================= */
@@ -49,6 +49,89 @@
   text-transform: uppercase;
   color: var(--powder);
 }
+
+/* ---------- 1b. Academic distinctions ---------- */
+.distinctions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.1rem;
+  max-width: 980px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.distinction {
+  --accent: #E0B451;                 /* antique gold */
+  --accent-soft: rgba(224, 180, 81, 0.14);
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 1.1rem;
+  padding: clamp(1.25rem, 3vw, 1.6rem);
+  background:
+    radial-gradient(260px 160px at 0% 0%, var(--accent-soft), transparent 70%),
+    linear-gradient(180deg, rgba(18, 58, 87, 0.5), rgba(11, 42, 64, 0.4));
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--radius);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+  transition: border-color 0.25s ease, transform 0.25s var(--ease-out), box-shadow 0.25s ease;
+}
+.distinction--red { --accent: #F29494; --accent-soft: rgba(242, 148, 148, 0.14); }   /* soft red, 5.3:1 on the card */
+/* thin inner frame, like an old certificate */
+.distinction::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid var(--accent);
+  border-radius: calc(var(--radius) - 6px);
+  opacity: 0.22;
+  pointer-events: none;
+}
+.distinction:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 0 26px var(--accent-soft), 0 22px 46px rgba(0, 0, 0, 0.3);
+}
+.distinction__emblem {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 76px; height: 76px;
+  background: radial-gradient(circle at 50% 40%, var(--accent-soft), rgba(7, 27, 43, 0.6) 70%);
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+}
+.distinction__emblem svg { width: 50px; height: 50px; }
+.distinction:hover .distinction__emblem svg { animation: emblem-glint 0.8s ease; }
+@keyframes emblem-glint {
+  40% { transform: rotate(-8deg) scale(1.06); }
+  70% { transform: rotate(5deg); }
+}
+/* certificate drawing */
+.distinction__paper { fill: #F4F7FA; }
+.distinction__lines { fill: none; stroke: #8AA3B4; stroke-width: 2; stroke-linecap: round; }
+.distinction__tail { fill: #9E2B37; }
+.distinction__seal { fill: #C8393F; }
+.distinction__seal-ring { fill: none; stroke: #F2B8B5; stroke-width: 1; stroke-dasharray: 1.5 1.6; }
+.distinction__seal-star { fill: #FBE3E1; }
+/* medal drawing */
+.distinction__ribbon { fill: #C8393F; }
+.distinction__ribbon--back { fill: #2E6E9E; }
+.distinction__medal { fill: #D9A93E; stroke: #F6DC94; stroke-width: 1.5; }
+.distinction__medal-ring { fill: none; stroke: #8A6418; stroke-width: 1.2; }
+.distinction__medal-star { fill: #FFF1C7; }
+
+.distinction__label {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.distinction__title { margin: 0 0 0.4rem; font-size: clamp(1.2rem, 2.3vw, 1.4rem); }
+.distinction__text { margin: 0; color: var(--muted); }
 
 /* ---------- 2. Skills game (sea trial) ---------- */
 .logo-game {
@@ -344,7 +427,7 @@
 
 .skill-groups {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);   /* 4 cards: Programming, Web Development, Problem solving, Personal strengths */
   gap: 1.1rem;
   align-items: start;
 }
@@ -370,6 +453,12 @@
   color: var(--navy);
   background: var(--cyan);
   border-radius: 999px;
+}
+
+.skill-group__note {
+  margin: -0.5rem 0 1rem;
+  font-size: 0.9rem;
+  color: var(--muted);
 }
 
 .skill-tiles { display: grid; gap: 0.55rem; margin: 0; padding: 0; list-style: none; }
@@ -448,6 +537,12 @@
 /* ---------- Responsive ---------- */
 @media (max-width: 860px) {
   .skill-groups { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .distinctions { grid-template-columns: 1fr; }
+}
+@media (max-width: 420px) {
+  .distinction { flex-direction: column; }
 }
 @media (max-width: 560px) {
   .logo-game { --lane-h: 68px; --tile: 44px; --catcher-w: 54px; }

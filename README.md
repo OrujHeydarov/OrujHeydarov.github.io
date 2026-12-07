@@ -14,7 +14,7 @@ section for the team. All artwork (sea chart, compass, islands, ship, waves) is 
 | Page | File | Contents |
 |------|------|----------|
 | Home | `index.html` | Introduction, wanted-poster profile card, voyage route map of the site, key achievements |
-| About | `about.html` | "The Captain's Log": achievements timeline, skills (unlocked by a logo-catching game), interests |
+| About | `about.html` | "The Captain's Log": achievements timeline, Academic Distinctions, skills (unlocked by a logo-catching game, including the Web Development technologies used to build this site), interests |
 | Projects | `projects.html` | "Islands discovered": three team projects with videos, plus the Team 63 crew |
 
 ## Features
@@ -24,6 +24,7 @@ section for the team. All artwork (sea chart, compass, islands, ship, waves) is 
   on touch screens, and follows the cursor without animation when reduced motion is requested
 - Animated voyage route on the Home page (a ship sails between the islands), scroll-reveal sections,
   a reading-progress line under the header, and smooth page transitions in supporting browsers
+- Contact links on every page: email and [LinkedIn](https://www.linkedin.com/in/orujheydarov), plus LinkedIn and GitHub links next to my name on the Home page
 - Responsive layout for desktop, tablet, and mobile, with a full-screen navigation menu on small screens
 - Gamified skills section on the About page: 3 levels (10 programming-language logos each, 3 lives per level,
   retry a lost level). Each cleared level unlocks one skill group, and progress is saved in the browser
@@ -89,6 +90,7 @@ The projects were completed with Team 63: Nadir Babazade, Aykhan Alakbarov, and 
 - Fonts: [Fraunces](https://fonts.google.com/specimen/Fraunces), [Manrope](https://fonts.google.com/specimen/Manrope) and [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) via Google Fonts
 - Theme inspired by the idea of a sea voyage; no official artwork, logos or characters from any anime are used
 - GitHub icon: [GitHub Octicons](https://github.com/primer/octicons)
-- Technology logos in the game: [Simple Icons](https://simpleicons.org) (CC0)
+- LinkedIn icon: [Font Awesome Free](https://fontawesome.com) (CC BY 4.0)
+- Technology logos in the game and the Web Development skill card: [Simple Icons](https://simpleicons.org) (CC0)
 
 © 2026 Oruj Heydarov

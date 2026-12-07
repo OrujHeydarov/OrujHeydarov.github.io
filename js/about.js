@@ -7,9 +7,11 @@
 //   (arrow keys / W S, or tap/click a lane).
 // - Each level: catch 10 logos with 3 lives; every missed logo costs a life.
 // - Losing a level lets the player retry that level (earlier levels stay done).
-// - Each cleared level unlocks ONE skill group: level 1 -> group 1, and so on.
-//   The number of cleared levels is saved in localStorage, so unlocked groups
-//   stay visible after a refresh or after visiting the other pages.
+// - Each cleared level unlocks its skill group(s): level 1 -> Programming + Web Development, and so on.
+//   The number of cleared levels is saved in localStorage, so an UNFINISHED game
+//   (1 or 2 levels cleared) continues after a refresh or after visiting the other pages.
+// - A FINISHED game (all 3 levels cleared) shows the victory screen; the next time the
+//   page loads, the save is cleared and a fresh game starts from level 1.
 //
 // All skill groups are hidden in the HTML, so nothing is shown without JavaScript.
 // =========================================================
@@ -18,7 +20,7 @@ const CONFIG = {
   goal: 10,             // logos needed per level
   lives: 3,             // lives per level
   lanes: 3,
-  storageKey: "oh-skill-levels",          // number of levels cleared (0-3)
+  storageKey: "oh-skill-levels",          // number of levels cleared (0-3); 3 = finished, reset on next load
   legacyKey: "oh-skills-unlocked",        // old "all skills unlocked" flag, removed on load
 };
 
@@ -61,7 +63,7 @@ if (game && board && typeof TECH_LOGOS !== "undefined") {
   // ---------- Game state ----------
   let level = 0;          // index of the level being played / played next
   let levelsDone = 0;     // how many levels are cleared in this run
-  let unlocked = 0;       // how many skill groups are unlocked (saved, never goes down)
+  let unlocked = 0;       // how many levels are cleared in this game (saved until the game is completed)
   let state = null;       // per-round state, created by startLevel()
   let catcherLane = 1;
   let frameId = null;
@@ -152,6 +154,15 @@ if (game && board && typeof TECH_LOGOS !== "undefined") {
 
   // ---------- Game flow ----------
   function startLevel() {
+    // "Play again" after a completed game: start a fresh game, exactly like a refresh would,
+    // so the new run's progress is saved (and survives a refresh) like any unfinished game.
+    if (level === 0 && unlocked >= LEVELS.length) {
+      unlocked = 0;
+      try { localStorage.removeItem(CONFIG.storageKey); } catch (e) { /* ignore */ }
+      banner.hidden = true;
+      renderGroups();
+    }
+
     // Clear leftovers from the previous round
     field.querySelectorAll(".tech-logo, .float-label, .confetti").forEach((el) => el.remove());
 
@@ -312,7 +323,7 @@ if (game && board && typeof TECH_LOGOS !== "undefined") {
     celebrate(48);
     showOverlay("Victory! All 3 levels cleared", "Every skill group is unlocked. Scroll down to see them.", "Play again", true);
     announce(`Victory! You cleared all 3 levels.${newGroup ? ` ${groupName(n)} skills unlocked below.` : ""} All skill groups are now visible.`);
-    level = 0;       // "Play again" starts a new run from level 1 (unlocked skills stay)
+    level = 0;       // "Play again" starts a fresh game from level 1 (see startLevel)
     levelsDone = 0;
   }
 
@@ -339,7 +350,13 @@ if (game && board && typeof TECH_LOGOS !== "undefined") {
     try {
       localStorage.removeItem(CONFIG.legacyKey);
       const saved = parseInt(localStorage.getItem(CONFIG.storageKey), 10);
-      return Number.isInteger(saved) ? Math.max(0, Math.min(saved, LEVELS.length)) : 0;
+      if (!Number.isInteger(saved) || saved <= 0) return 0;
+      if (saved >= LEVELS.length) {
+        // The previous game was completed: clear the save so this visit starts a fresh game
+        localStorage.removeItem(CONFIG.storageKey);
+        return 0;
+      }
+      return saved; // unfinished game: continue where the player left off
     } catch (e) {
       return 0; // storage blocked (e.g. strict privacy mode): start locked
     }
@@ -349,15 +366,22 @@ if (game && board && typeof TECH_LOGOS !== "undefined") {
     try { localStorage.setItem(CONFIG.storageKey, String(unlocked)); } catch (e) { /* ignore */ }
   }
 
+  // All skill cards unlocked by level n (level 1 unlocks two: Programming and Web Development)
+  function groupsFor(n) {
+    return groups.filter((group) => Number(group.dataset.skillGroup) === n);
+  }
+
   function groupName(n) {
-    const title = groups[n - 1].querySelector(".skill-group__title").cloneNode(true);
-    title.querySelector(".skill-group__lvl").remove();
-    return title.textContent.trim();
+    return groupsFor(n).map((group) => {
+      const title = group.querySelector(".skill-group__title").cloneNode(true);
+      title.querySelector(".skill-group__lvl").remove();
+      return title.textContent.trim();
+    }).join(" & ");
   }
 
   // Show exactly the groups 1..unlocked; keep the rest hidden
   function renderGroups() {
-    groups.forEach((group, i) => { group.hidden = i >= unlocked; });
+    groups.forEach((group) => { group.hidden = Number(group.dataset.skillGroup) > unlocked; });
     if (unlocked < LEVELS.length) {
       hint.textContent = `Clear level ${unlocked + 1} to unlock ${unlocked === 0 ? "the first" : "the next"} skill group.`;
       hint.hidden = false;
@@ -373,12 +397,11 @@ if (game && board && typeof TECH_LOGOS !== "undefined") {
     saveProgress();
     renderGroups();
 
-    const group = groups[n - 1];
     banner.textContent = `LVL ${n} unlocked: ${groupName(n)}`;
     banner.hidden = false;
     if (!reduceMotion) {
       restartAnimation(banner, "is-revealing");
-      restartAnimation(group, "is-revealing");
+      groupsFor(n).forEach((group) => restartAnimation(group, "is-revealing"));
     }
     return true;
   }
@@ -388,11 +411,13 @@ if (game && board && typeof TECH_LOGOS !== "undefined") {
     group.querySelectorAll(".skill-tile").forEach((tile, t) => tile.style.setProperty("--t", t));
   });
 
-  // Swap the Python / Java text icons for their real logos
+  // Swap the text icons for the real logos (SITE_LOGOS: extra logos for the Web Development card)
+  const allLogos = TECH_LOGOS.concat(typeof SITE_LOGOS !== "undefined" ? SITE_LOGOS : []);
   board.querySelectorAll("[data-logo]").forEach((icon) => {
-    const logo = TECH_LOGOS.find((l) => l.name === icon.dataset.logo);
+    const logo = allLogos.find((l) => l.name === icon.dataset.logo);
     if (!logo) return;
     icon.style.setProperty("--logo-color", logo.color);
+    if (logo.bg) icon.style.background = logo.bg; // e.g. the yellow JavaScript logo on a dark tile
     icon.innerHTML = svgFor(logo);
   });
 
@@ -435,18 +460,15 @@ if (game && board && typeof TECH_LOGOS !== "undefined") {
   unlocked = readProgress();
   renderGroups();
 
-  if (unlocked > 0 && unlocked < LEVELS.length) {
+  if (unlocked > 0) {
     // Returning visitor part-way through: continue with the next level
     level = unlocked;
     levelsDone = unlocked;
     overlayTitle.textContent = `Welcome back! Level ${unlocked} cleared`;
     overlayText.textContent = `Your unlocked skills are saved. Clear level ${unlocked + 1} to unlock the next group.`;
     startBtn.textContent = `Continue to level ${unlocked + 1}`;
-  } else if (unlocked === LEVELS.length) {
-    // Everything unlocked: the game stays available for fun
-    overlayTitle.textContent = "All skill groups unlocked";
-    overlayText.textContent = "Fancy another run? 3 levels, 10 logos each, 3 lives per level.";
   }
+  // (A completed game is never restored here: readProgress() resets it to 0.)
 
   renderHearts(CONFIG.lives);
   renderLevel();

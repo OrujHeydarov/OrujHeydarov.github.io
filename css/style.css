@@ -642,6 +642,67 @@ kbd {
 }
 .site-footer__github:hover { color: var(--cyan); border-color: var(--cyan); }
 
+/* LinkedIn: contact band, footer bar and Home social links */
+.contact__links {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;   /* email and LinkedIn pills share one width */
+  gap: 0.8rem;
+  max-width: 100%;
+}
+.contact__handle { margin-left: 0.35rem; font-weight: 400; color: var(--muted); }
+.contact__linkedin:hover .contact__handle { color: inherit; }
+
+.site-footer__links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+.site-footer__linkedin {
+  display: grid;
+  place-items: center;
+  width: 42px; height: 42px;
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  transition: color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s var(--ease-out);
+}
+.site-footer__linkedin .icon { width: 18px; height: 18px; }
+.site-footer__linkedin:hover {
+  color: var(--cyan);
+  border-color: var(--cyan);
+  box-shadow: var(--glow);
+  transform: translateY(-2px);
+}
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;           /* comfortable touch target */
+  padding: 0.45rem 1rem 0.45rem 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+  background: rgba(7, 27, 43, 0.55);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  transition: color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s var(--ease-out);
+}
+.social-link .icon { width: 18px; height: 18px; }
+.social-link:hover {
+  color: var(--cyan);
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 4px rgba(141, 238, 238, 0.08), var(--glow);
+  transform: translateY(-2px);
+}
+
 /* ---------- 10. Scroll reveal + page transitions ---------- */
 /* Only hidden when JS is running (html.js is set in the <head>) */
 .js [data-reveal] {
