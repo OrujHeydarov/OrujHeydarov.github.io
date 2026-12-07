@@ -1,5 +1,6 @@
 // =========================================================
-// About page: "Catch the logos" game (3 levels) that unlocks the Skills board
+// Play page: "Sea trial" logo-catching game (3 levels) that unlocks the Skills board
+// (moved from the About page; the About page only shows the saved result, see js/skills.js)
 //
 // How it works
 // - Logos (from js/tech-logos.js) fly from left to right in 3 lanes.

@@ -40,6 +40,7 @@
         <li><a class="nav__link" href="index.html"><span class="nav__num" aria-hidden="true">01</span>Home</a></li>
         <li><a class="nav__link" href="about.html" aria-current="page"><span class="nav__num" aria-hidden="true">02</span>About</a></li>
         <li><a class="nav__link" href="projects.html"><span class="nav__num" aria-hidden="true">03</span>Projects</a></li>
+        <li><a class="nav__link" href="play.html"><span class="nav__num" aria-hidden="true">04</span>Play</a></li>
         <li>
           <a class="nav__link nav__github" href="https://github.com/OrujHeydarov/OrujHeydarov.github.io" target="_blank" rel="noopener">
             <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
@@ -150,58 +151,22 @@
       </div>
     </section>
 
-    <!-- ===== Chapter II: skills game (3 levels) =====
-         Each cleared level unlocks one skill group (level 1 -> group 1, ...).
-         All groups start hidden (also without JavaScript); js/about.js shows
-         the groups for the levels the visitor has completed (saved in localStorage). -->
-    <section class="section section--tight" aria-labelledby="skills-title">
+    <!-- ===== Chapter II: skills =====
+         The cards start locked (also without JavaScript). The game is on play.html;
+         js/skills.js reads the saved game progress and opens the groups already unlocked there. -->
+    <section class="section section--tight" id="skills" aria-labelledby="skills-title">
       <div class="container">
         <div class="section-head" data-reveal>
           <p class="eyebrow">Chapter II</p>
-          <h2 id="skills-title" class="section-title">Sea trial: unlock my <em>skills</em></h2>
-          <p class="lead">Steer the catcher, collect the logos floating by, and every cleared level brings a new group of skills ashore.</p>
+          <h2 id="skills-title" class="section-title">Skills on the <em>chart</em></h2>
+          <p class="lead">Four groups of skills, each one discovered by clearing a level of the Sea Trial.</p>
         </div>
-
-      <div class="logo-game" data-logo-game hidden>
-        <div class="logo-game__hud">
-          <div class="logo-game__level">
-            <span>Level <strong data-level>1</strong>/<span data-level-total>3</span></span>
-            <ol class="level-steps" data-level-steps aria-hidden="true"></ol>
-          </div>
-          <div class="logo-game__score">
-            <span>Caught <strong data-score>0</strong>/<span data-goal>10</span></span>
-            <div class="progress-bar" aria-hidden="true"><div class="progress-bar__fill" data-progress-fill></div></div>
-          </div>
-          <div class="logo-game__lives" data-lives>
-            <span class="visually-hidden" data-lives-text>3 lives left</span>
-          </div>
-        </div>
-
-        <div class="logo-game__field" data-field tabindex="0"
-             aria-label="Game area. Use the up and down arrow keys to move the catcher.">
-          <div class="logo-game__catcher" data-catcher aria-hidden="true"><span>{ }</span></div>
-          <p class="logo-game__level-banner" data-level-banner aria-hidden="true"></p>
-
-          <div class="logo-game__overlay" data-overlay>
-            <p class="logo-game__title" data-overlay-title>Clear 3 levels to unlock my skills</p>
-            <p class="logo-game__text" data-overlay-text>Catch 10 logos per level. Tap a lane or use <kbd>↑</kbd> <kbd>↓</kbd>. Miss 3 and it's game over.</p>
-            <button class="btn btn--primary" type="button" data-start>Start level 1</button>
-          </div>
-        </div>
-
-        <p class="visually-hidden" role="status" aria-live="polite" data-announcer></p>
-      </div>
-
-      <noscript>
-        <p class="skills-board__hint">Turn on JavaScript to play the game and unlock my skills.</p>
-      </noscript>
-
-      <div class="skills-board" id="skills-board" data-skills-board>
-        <p class="skills-board__banner" data-skills-banner hidden></p>
+        <p class="skills-status" data-skills-status hidden></p>
 
         <div class="skill-groups">
-          <article class="skill-group" data-skill-group="1" hidden>
+          <article class="skill-group is-locked" data-skill-group="1">
             <h3 class="skill-group__title"><span class="skill-group__lvl">LVL 1</span> Programming</h3>
+            <p class="skill-group__locked"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.2"/></svg><span>Undiscovered &middot; clear level 1 of the Sea Trial</span></p>
             <ul class="skill-tiles">
               <li class="skill-tile"><span class="skill-tile__icon" data-logo="Python" aria-hidden="true">Py</span>Python</li>
               <li class="skill-tile"><span class="skill-tile__icon" data-logo="Java" aria-hidden="true">J</span>Java</li>
@@ -210,8 +175,9 @@
           </article>
 
           <!-- Unlocked together with group 1. Only the technologies this website is built with. -->
-          <article class="skill-group" data-skill-group="1" hidden>
+          <article class="skill-group is-locked" data-skill-group="1">
             <h3 class="skill-group__title"><span class="skill-group__lvl">LVL 1</span> Web Development</h3>
+            <p class="skill-group__locked"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.2"/></svg><span>Undiscovered &middot; clear level 1 of the Sea Trial</span></p>
             <p class="skill-group__note">The languages and tools used to build this website</p>
             <ul class="skill-tiles">
               <li class="skill-tile"><span class="skill-tile__icon" data-logo="HTML" aria-hidden="true">&lt;/&gt;</span>HTML5</li>
@@ -224,8 +190,9 @@
             </ul>
           </article>
 
-          <article class="skill-group" data-skill-group="2" hidden>
+          <article class="skill-group is-locked" data-skill-group="2">
             <h3 class="skill-group__title"><span class="skill-group__lvl">LVL 2</span> Problem solving</h3>
+            <p class="skill-group__locked"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.2"/></svg><span>Undiscovered &middot; clear level 2 of the Sea Trial</span></p>
             <ul class="skill-tiles">
               <li class="skill-tile"><span class="skill-tile__icon" aria-hidden="true">f(x)</span>Algorithmic Thinking</li>
               <li class="skill-tile"><span class="skill-tile__icon" aria-hidden="true">∑</span>Mathematical Reasoning</li>
@@ -234,8 +201,9 @@
             </ul>
           </article>
 
-          <article class="skill-group" data-skill-group="3" hidden>
+          <article class="skill-group is-locked" data-skill-group="3">
             <h3 class="skill-group__title"><span class="skill-group__lvl">LVL 3</span> Personal strengths</h3>
+            <p class="skill-group__locked"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.2"/></svg><span>Undiscovered &middot; clear level 3 of the Sea Trial</span></p>
             <ul class="skill-tiles">
               <li class="skill-tile"><span class="skill-tile__icon" aria-hidden="true">Δ</span>Analytical Thinking</li>
               <li class="skill-tile"><span class="skill-tile__icon" aria-hidden="true">?!</span>Critical Thinking</li>
@@ -245,8 +213,11 @@
           </article>
         </div>
 
-        <p class="skills-board__hint" data-skills-hint hidden></p>
-      </div>
+
+        <div class="skills-cta" data-reveal>
+          <p>Explore the Sea Trial to discover and unlock my skills.</p>
+          <a class="btn btn--primary" href="play.html">Discover my skills <span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
+        </div>
       </div>
     </section>
 
@@ -323,6 +294,6 @@
   <script src="js/main.js"></script>
   <script src="js/spotlight.js"></script>
   <script src="js/tech-logos.js"></script>
-  <script src="js/about.js"></script>
+  <script src="js/skills.js"></script>
 </body>
 </html>

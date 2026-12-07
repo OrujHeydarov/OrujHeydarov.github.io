@@ -1,5 +1,5 @@
 // =========================================================
-// Technology logos used by the Skills game (js/about.js).
+// Technology logos used by the Skills game (js/game.js) and the About skill cards (js/skills.js).
 // Paths: Simple Icons v15 (https://simpleicons.org), CC0 license,
 // except Java: a simple coffee-cup icon drawn for this site.
 // Each logo: name, brand color, optional tile background, SVG path (24x24).

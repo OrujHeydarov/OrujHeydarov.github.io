@@ -1,0 +1,327 @@
+/* =========================================================
+   Play page — "Sea trial" skills game
+   Moved unchanged from about.css. Class names are used by js/game.js.
+   1. Page layout   2. Skills game (sea trial)   3. Skills board (unlocked skills)
+   (The skill cards themselves are shared: see "Skill cards" in style.css.)
+   ========================================================= */
+
+/* ---------- 1. Page layout ---------- */
+.section--tight { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+.play-section { padding-top: 0; }
+.next-island {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-block: 1rem 4rem;
+}
+.next-island p {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.6vw, 1.7rem);
+}
+
+/* ---------- 2. Skills game (sea trial) ---------- */
+.logo-game {
+  --lane-h: 80px;      /* height of one sea lane */
+  --tile: 52px;        /* size of a floating logo */
+  --catcher-w: 66px;
+  margin-bottom: 1.75rem;
+}
+
+/* Level, score and lives bar */
+.logo-game__hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1.5rem;
+  margin-bottom: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+}
+.logo-game__level,
+.logo-game__score { display: flex; align-items: center; gap: 0.7rem; }
+
+.level-steps { display: flex; gap: 0.35rem; margin: 0; padding: 0; list-style: none; }
+.level-steps li {
+  width: 26px; height: 26px;
+  display: grid;
+  place-items: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--powder);
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+.level-steps li.is-current { color: var(--cyan); border-color: var(--cyan); box-shadow: var(--glow); }
+.level-steps li.is-done {
+  color: var(--navy);
+  background: var(--cyan);
+  border-color: var(--cyan);
+  animation: step-done 0.45s ease;
+}
+@keyframes step-done { 50% { transform: scale(1.3); } }
+
+.progress-bar {
+  width: 140px; height: 8px;
+  background: rgba(176, 224, 230, 0.1);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress-bar__fill {
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--powder), var(--cyan));
+  box-shadow: 0 0 10px var(--cyan);
+  transition: width 0.3s ease;
+}
+
+.logo-game__lives { display: flex; gap: 0.35rem; }
+.heart {
+  width: 24px; height: 24px;
+  fill: var(--cyan);
+  stroke: var(--cyan);
+  stroke-width: 1.2;
+  filter: drop-shadow(0 0 5px rgba(141, 238, 238, 0.6));
+  transition: opacity 0.3s ease, fill 0.3s ease, filter 0.3s ease;
+}
+.heart.is-lost {
+  fill: transparent;
+  stroke: var(--line-strong);
+  filter: none;
+  animation: heart-break 0.45s ease;
+}
+@keyframes heart-break {
+  30% { transform: scale(1.35) rotate(-12deg); }
+  100% { transform: scale(1); }
+}
+
+/* The sea: three lanes */
+.logo-game__field {
+  position: relative;
+  height: calc(var(--lane-h) * 3);
+  overflow: hidden;
+  background:
+    linear-gradient(transparent calc(var(--lane-h) - 1px), rgba(176, 224, 230, 0.16) calc(var(--lane-h) - 1px), rgba(176, 224, 230, 0.16) var(--lane-h), transparent var(--lane-h)) 0 0 / 100% var(--lane-h),
+    radial-gradient(80% 120% at 85% 50%, rgba(141, 238, 238, 0.10), transparent 60%),
+    linear-gradient(180deg, #0B2A40, #071B2B);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.45), 0 20px 50px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  touch-action: manipulation;  /* no double-tap zoom while playing */
+  user-select: none;
+  -webkit-user-select: none;
+}
+.logo-game__field::before {
+  /* gently drifting sea chart texture */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../assets/images/sea-chart.svg") 0 0 / 360px repeat;
+  opacity: 0.08;
+  animation: sea-drift 40s linear infinite;
+  pointer-events: none;
+}
+@keyframes sea-drift { to { background-position: 360px 0; } }
+.logo-game__field:focus-visible { outline-offset: 4px; }
+.logo-game__field.is-shaking { animation: shake 0.3s ease; }
+@keyframes shake {
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+/* Catcher: a glowing dock on the right edge, always fully visible */
+.logo-game__catcher {
+  position: absolute;
+  top: 0; right: 0;
+  z-index: 4;                 /* above the start / level screens */
+  width: var(--catcher-w);
+  height: var(--lane-h);
+  display: grid;
+  place-items: center;
+  transform: translateY(calc(var(--lane, 1) * var(--lane-h)));
+  transition: transform 0.12s ease-out;
+}
+.logo-game__catcher span {
+  display: grid;
+  place-items: center;
+  width: calc(var(--catcher-w) - 10px);
+  height: calc(var(--lane-h) - 16px);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 1.25rem;
+  color: var(--navy);
+  background: var(--cyan);
+  border-radius: 14px 0 0 14px;
+  box-shadow: 0 0 0 4px rgba(141, 238, 238, 0.18), 0 0 24px rgba(141, 238, 238, 0.55);
+}
+.logo-game__catcher.is-catching span { animation: catcher-pop 0.25s ease; }
+@keyframes catcher-pop {
+  50% { transform: scale(1.15); box-shadow: 0 0 0 8px rgba(141, 238, 238, 0.25), 0 0 40px var(--cyan); }
+}
+
+/* A floating logo */
+.tech-logo {
+  position: absolute;
+  left: 0;
+  z-index: 1;
+  top: calc(var(--lane) * var(--lane-h) + (var(--lane-h) - var(--tile)) / 2);
+  width: var(--tile);
+  height: var(--tile);
+  display: grid;
+  place-items: center;
+  background: var(--tile-bg, #F4F7FA);
+  border: 1px solid rgba(176, 224, 230, 0.6);
+  border-radius: 14px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35), 0 0 14px rgba(176, 224, 230, 0.15);
+  will-change: transform;
+  pointer-events: none;
+}
+.tech-logo svg { width: 64%; height: 64%; fill: var(--logo-color); }
+.tech-logo.is-caught { animation: logo-caught 0.35s ease-out forwards; }
+@keyframes logo-caught { to { opacity: 0; scale: 0.3; } }
+.tech-logo.is-missed { animation: logo-missed 0.6s ease-in forwards; filter: grayscale(1) brightness(0.7); }
+@keyframes logo-missed { to { opacity: 0; translate: 40px 60px; rotate: 50deg; } }
+.tech-logo.is-cleared { animation: logo-caught 0.3s ease-out forwards; }
+
+/* "+1" / "miss" floating labels */
+.float-label {
+  position: absolute;
+  z-index: 2;
+  right: calc(var(--catcher-w) + 6px);
+  top: calc(var(--lane) * var(--lane-h) + 8px);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  pointer-events: none;
+  animation: float-up 0.7s ease-out forwards;
+}
+.float-label--plus { color: var(--cyan); text-shadow: 0 0 8px var(--cyan); }
+.float-label--miss { color: var(--powder); }
+@keyframes float-up {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(-26px); }
+}
+
+/* "Level 2" banner when a level starts */
+.logo-game__level-banner {
+  position: absolute;
+  left: 50%; top: 50%;
+  z-index: 3;
+  margin: 0;
+  padding: 0.45rem 1.2rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--cyan);
+  text-shadow: 0 0 18px rgba(141, 238, 238, 0.7);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+}
+.logo-game__level-banner.is-showing { animation: level-banner 1.1s ease both; }
+@keyframes level-banner {
+  0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.6); letter-spacing: 0.4em; }
+  25%  { opacity: 1; transform: translate(-50%, -50%) scale(1); letter-spacing: 0.05em; }
+  75%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -75%); }
+}
+
+/* Start / level complete / game over / victory screen */
+.logo-game__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1rem calc(var(--catcher-w) + 0.5rem);
+  text-align: center;
+  background: radial-gradient(70% 90% at 50% 50%, rgba(11, 42, 64, 0.92), rgba(7, 27, 43, 0.94));
+  cursor: default;
+}
+.logo-game__overlay[hidden] { display: none; }
+.logo-game__overlay.is-entering > * { animation: screen-in 0.4s ease-out both; }
+.logo-game__overlay.is-entering > *:nth-child(2) { animation-delay: 0.06s; }
+.logo-game__overlay.is-entering > *:nth-child(3) { animation-delay: 0.12s; }
+@keyframes screen-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+.logo-game__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 3vw, 1.7rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.logo-game__text { margin: 0; color: var(--muted); }
+.logo-game__overlay.is-win .logo-game__title {
+  color: var(--cyan);
+  text-shadow: 0 0 20px rgba(141, 238, 238, 0.5);
+  animation: win-pop 0.5s ease both;
+}
+@keyframes win-pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  70% { transform: scale(1.08); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Glowing sparks on a win */
+.confetti {
+  position: absolute;
+  left: 50%; top: 45%;
+  z-index: 5;
+  width: 7px; height: 12px;
+  background: var(--c);
+  border-radius: 2px;
+  box-shadow: 0 0 6px var(--c);
+  pointer-events: none;
+  animation: confetti 1.3s cubic-bezier(0.2, 0.7, 0.4, 1) forwards;
+}
+@keyframes confetti {
+  from { transform: translate(0, 0) rotate(0); opacity: 1; }
+  to   { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); opacity: 0; }
+}
+
+/* ---------- 3. Skills board ---------- */
+.skills-board__hint {
+  margin: 1rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  color: var(--powder);
+}
+.skills-board__hint::before { content: "⟶ "; color: var(--cyan); }
+
+.skills-board__banner {
+  display: inline-block;
+  margin: 0 0 1.1rem;
+  padding: 0.4rem 1rem;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--navy);
+  background: var(--cyan);
+  border-radius: 999px;
+  box-shadow: var(--glow);
+}
+.skills-board__banner.is-revealing { animation: win-pop 0.5s ease both; }
+.skills-board__banner[hidden] { display: none; } /* display: inline-block above would override "hidden" */
+
+/* ---------- Responsive ---------- */
+@media (max-width: 560px) {
+  .logo-game { --lane-h: 68px; --tile: 44px; --catcher-w: 54px; }
+  .logo-game__overlay {
+    gap: 0.4rem;
+    padding: 0.5rem calc(var(--catcher-w) + 0.25rem) 0.5rem 0.6rem;
+  }
+  .logo-game__title { font-size: 1.1rem; }
+  .logo-game__text { font-size: 0.85rem; line-height: 1.4; }
+  .logo-game__overlay .btn { padding: 0.55rem 1rem; font-size: 0.95rem; }
+}

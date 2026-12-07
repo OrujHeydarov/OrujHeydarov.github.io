@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oruj Heydarov | Sea Trial</title>
+  <meta name="description" content="Play the Sea Trial: catch the floating logos across 3 levels to unlock the skills of Oruj Heydarov.">
+  <meta name="theme-color" content="#071B2B">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/play.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Ocean background: faint sea chart + the part revealed by the spotlight (js/spotlight.js) -->
+  <div class="ocean" aria-hidden="true">
+    <div class="ocean__chart"></div>
+    <div class="ocean__reveal"></div>
+  </div>
+  <div class="voyage-progress" aria-hidden="true"></div>
+
+  <!-- ===== Header / navigation (same on every page) ===== -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a class="nav__brand" href="index.html" aria-label="Oruj Heydarov, home">
+        <svg class="nav__compass" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="20" cy="20" r="13" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="1.5 3"/><path d="M20 4l3.2 12.8L36 20l-12.8 3.2L20 36l-3.2-12.8L4 20l12.8-3.2z" fill="currentColor" fill-opacity=".2" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/><path d="M20 4l3.2 12.8L20 20zM20 36l-3.2-12.8L20 20z" fill="currentColor"/></svg>
+        <span class="nav__name">Oruj Heydarov<small>The Grand Line</small></span>
+      </a>
+
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+        <span class="visually-hidden">Open menu</span>
+        <span class="nav__bar" aria-hidden="true"></span>
+      </button>
+
+      <ul class="nav__menu" id="nav-menu">
+        <li><a class="nav__link" href="index.html"><span class="nav__num" aria-hidden="true">01</span>Home</a></li>
+        <li><a class="nav__link" href="about.html"><span class="nav__num" aria-hidden="true">02</span>About</a></li>
+        <li><a class="nav__link" href="projects.html"><span class="nav__num" aria-hidden="true">03</span>Projects</a></li>
+        <li><a class="nav__link" href="play.html" aria-current="page"><span class="nav__num" aria-hidden="true">04</span>Play</a></li>
+        <li>
+          <a class="nav__link nav__github" href="https://github.com/OrujHeydarov/OrujHeydarov.github.io" target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            <span>GitHub</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ===== Page hero ===== -->
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">04 &middot; Play</p>
+        <h1 class="page-hero__title">Sea trial: unlock my <em>skills</em></h1>
+        <p class="lead">Steer the catcher, collect the logos floating by, and every cleared level brings a new group of skills ashore.</p>
+      </div>
+      <svg class="page-hero__deco" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="20" cy="20" r="13" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="1.5 3"/><path d="M20 4l3.2 12.8L36 20l-12.8 3.2L20 36l-3.2-12.8L4 20l12.8-3.2z" fill="currentColor" fill-opacity=".2" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/><path d="M20 4l3.2 12.8L20 20zM20 36l-3.2-12.8L20 20z" fill="currentColor"/></svg>
+    </section>
+
+    <!-- ===== Skills game (3 levels), moved here from the About page =====
+         Each cleared level unlocks its skill group(s) (level 1 -> Programming + Web Development, ...).
+         All groups start hidden (also without JavaScript); js/game.js shows
+         the groups for the levels the visitor has completed (saved in localStorage). -->
+    <section class="section section--tight play-section" id="sea-trial" aria-label="Sea trial game">
+      <div class="container">
+      <div class="logo-game" data-logo-game hidden>
+        <div class="logo-game__hud">
+          <div class="logo-game__level">
+            <span>Level <strong data-level>1</strong>/<span data-level-total>3</span></span>
+            <ol class="level-steps" data-level-steps aria-hidden="true"></ol>
+          </div>
+          <div class="logo-game__score">
+            <span>Caught <strong data-score>0</strong>/<span data-goal>10</span></span>
+            <div class="progress-bar" aria-hidden="true"><div class="progress-bar__fill" data-progress-fill></div></div>
+          </div>
+          <div class="logo-game__lives" data-lives>
+            <span class="visually-hidden" data-lives-text>3 lives left</span>
+          </div>
+        </div>
+
+        <div class="logo-game__field" data-field tabindex="0"
+             aria-label="Game area. Use the up and down arrow keys to move the catcher.">
+          <div class="logo-game__catcher" data-catcher aria-hidden="true"><span>{ }</span></div>
+          <p class="logo-game__level-banner" data-level-banner aria-hidden="true"></p>
+
+          <div class="logo-game__overlay" data-overlay>
+            <p class="logo-game__title" data-overlay-title>Clear 3 levels to unlock my skills</p>
+            <p class="logo-game__text" data-overlay-text>Catch 10 logos per level. Tap a lane or use <kbd>↑</kbd> <kbd>↓</kbd>. Miss 3 and it's game over.</p>
+            <button class="btn btn--primary" type="button" data-start>Start level 1</button>
+          </div>
+        </div>
+
+        <p class="visually-hidden" role="status" aria-live="polite" data-announcer></p>
+      </div>
+
+      <noscript>
+        <p class="skills-board__hint">Turn on JavaScript to play the game and unlock my skills.</p>
+      </noscript>
+
+      <div class="skills-board" id="skills-board" data-skills-board>
+        <p class="skills-board__banner" data-skills-banner hidden></p>
+
+        <h2 class="visually-hidden">Unlocked skills</h2>
+        <div class="skill-groups">
+          <article class="skill-group" data-skill-group="1" hidden>
+            <h3 class="skill-group__title"><span class="skill-group__lvl">LVL 1</span> Programming</h3>
+            <ul class="skill-tiles">
+              <li class="skill-tile"><span class="skill-tile__icon" data-logo="Python" aria-hidden="true">Py</span>Python</li>
+              <li class="skill-tile"><span class="skill-tile__icon" data-logo="Java" aria-hidden="true">J</span>Java</li>
+              <li class="skill-tile"><span class="skill-tile__icon" aria-hidden="true">{ }</span>Object-Oriented Programming (OOP)</li>
+            </ul>
+          </article>
+
+          <!-- Unlocked together with group 1. Only the technologies this website is built with. -->
+          <article class="skill-group" data-skill-group="1" hidden>
+            <h3 class="skill-group__title"><span class="skill-group__lvl">LVL 1</span> Web Development</h3>
+            <p class="skill-group__note">The languages and tools used to build this website</p>
+            <ul class="skill-tiles">
+              <li class="skill-tile"><span class="skill-tile__icon" data-logo="HTML" aria-hidden="true">&lt;/&gt;</span>HTML5</li>
+              <li class="skill-tile"><span class="skill-tile__icon" data-logo="CSS" aria-hidden="true">#</span>CSS</li>
+              <li class="skill-tile"><span class="skill-tile__icon" data-logo="JavaScript" aria-hidden="true">JS</span>JavaScript</li>
+              <li class="skill-tile"><span class="skill-tile__icon" data-logo="SVG" aria-hidden="true">◇</span>SVG</li>
+              <li class="skill-tile"><span class="skill-tile__icon" data-logo="Google Fonts" aria-hidden="true">Aa</span>Google Fonts</li>
+              <li class="skill-tile"><span class="skill-tile__icon" data-logo="Git" aria-hidden="true">git</span>Git</li>
+              <li class="skill-tile"><span class="skill-tile__icon" data-logo="GitHub Pages" aria-hidden="true">GH</span>GitHub Pages</li>
+            </ul>
+          </article>
+
+          <article class="skill-group" data-skill-group="2" hidden>
+            <h3 class="skill-group__title"><span class="skill-group__lvl">LVL 2</span> Problem solving</h3>
+            <ul class="skill-tiles">
+              <li class="skill-tile"><span class="skill-tile__icon" aria-hidden="true">f(x)</span>Algorithmic Thinking</li>
+              <li class="skill-tile"><span class="skill-tile__icon" aria-hidden="true">∑</span>Mathematical Reasoning</li>
+              <li class="skill-tile"><span class="skill-tile__icon" aria-hidden="true">∧∨</span>Logical Reasoning</li>
+              <li class="skill-tile"><span class="skill-tile__icon" aria-hidden="true">π</span>Mathematics &amp; Olympiad-Level Problem Solving</li>
+            </ul>
+          </article>
+
+          <article class="skill-group" data-skill-group="3" hidden>
+            <h3 class="skill-group__title"><span class="skill-group__lvl">LVL 3</span> Personal strengths</h3>
+            <ul class="skill-tiles">
+              <li class="skill-tile"><span class="skill-tile__icon" aria-hidden="true">Δ</span>Analytical Thinking</li>
+              <li class="skill-tile"><span class="skill-tile__icon" aria-hidden="true">?!</span>Critical Thinking</li>
+              <li class="skill-tile"><span class="skill-tile__icon" aria-hidden="true">»</span>Fast Learning</li>
+              <li class="skill-tile"><span class="skill-tile__icon" aria-hidden="true">◎</span>Attention to Detail</li>
+            </ul>
+          </article>
+        </div>
+
+        <p class="skills-board__hint" data-skills-hint hidden></p>
+      </div>
+      </div>
+    </section>
+
+    <section class="container next-island" data-reveal>
+      <p>Your unlocked skills are also logged on my About page.</p>
+      <a class="btn btn--ghost" href="about.html#skills">See them in the captain&rsquo;s log <span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
+    </section>
+  </main>
+
+  <!-- ===== Footer (same on every page) ===== -->
+  <footer class="site-footer">
+    <!-- Contact band: the "final port" -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact__beam" aria-hidden="true"></div>
+      <div class="container contact__inner">
+        <div class="contact__text" data-reveal>
+          <p class="eyebrow">Final port &middot; Contact</p>
+          <h2 id="contact-title" class="contact__title">
+            Got a puzzle worth solving or a project that needs another mind?
+            <span class="highlight">My inbox is open.</span>
+          </h2>
+        </div>
+        <div class="contact__links" data-reveal style="--delay: .1s">
+        <a class="contact__email" href="mailto:oheyderov27141@ada.edu.az">
+          <span class="contact__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.4V17h16V7.4l-7.4 5.3a1 1 0 0 1-1.2 0zM5.7 7l6.3 4.5L18.3 7z"/></svg>
+          </span>
+          <span class="contact__address">oheyderov27141@<wbr>ada.edu.az</span>
+          <span class="visually-hidden">(send me an email)</span>
+        </a>
+        <!-- LinkedIn (icon: Font Awesome Free, CC BY 4.0) -->
+        <a class="contact__email contact__linkedin" href="https://www.linkedin.com/in/orujheydarov" target="_blank" rel="noopener noreferrer">
+          <span class="contact__icon" aria-hidden="true"><svg viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/></svg></span>
+          <span class="contact__address">LinkedIn<span class="contact__handle">/in/orujheydarov</span></span>
+          <span class="visually-hidden">(my LinkedIn profile, opens in a new tab)</span>
+        </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="container site-footer__inner">
+      <p>&copy; <span data-year></span> Oruj Heydarov. Built with HTML, CSS &amp; JavaScript for SITE 1101.</p>
+      <div class="site-footer__links">
+      <a class="site-footer__linkedin" href="https://www.linkedin.com/in/orujheydarov" target="_blank" rel="noopener noreferrer" aria-label="Oruj Heydarov on LinkedIn (opens in a new tab)" title="LinkedIn">
+        <svg class="icon" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/></svg>
+      </a>
+      <a class="site-footer__github" href="https://github.com/OrujHeydarov/OrujHeydarov.github.io" target="_blank" rel="noopener" aria-label="View this site's source code on GitHub">
+        <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        <span>Source on GitHub</span>
+      </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/spotlight.js"></script>
+  <script src="js/tech-logos.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

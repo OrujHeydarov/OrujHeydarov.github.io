@@ -14,8 +14,9 @@ section for the team. All artwork (sea chart, compass, islands, ship, waves) is 
 | Page | File | Contents |
 |------|------|----------|
 | Home | `index.html` | Introduction, wanted-poster profile card, voyage route map of the site, key achievements |
-| About | `about.html` | "The Captain's Log": achievements timeline, Academic Distinctions, skills (unlocked by a logo-catching game, including the Web Development technologies used to build this site), interests |
+| About | `about.html` | "The Captain's Log": achievements timeline, Academic Distinctions, skills (locked until discovered in the game, including the Web Development technologies used to build this site), interests |
 | Projects | `projects.html` | "Islands discovered": three team projects with videos, plus the Team 63 crew |
+| Play | `play.html` | "Sea trial": the logo-catching game that unlocks my skills |
 
 ## Features
 
@@ -26,9 +27,10 @@ section for the team. All artwork (sea chart, compass, islands, ship, waves) is 
   a reading-progress line under the header, and smooth page transitions in supporting browsers
 - Contact links on every page: email and [LinkedIn](https://www.linkedin.com/in/orujheydarov), plus LinkedIn and GitHub links next to my name on the Home page
 - Responsive layout for desktop, tablet, and mobile, with a full-screen navigation menu on small screens
-- Gamified skills section on the About page: 3 levels (10 programming-language logos each, 3 lives per level,
-  retry a lost level). Each cleared level unlocks one skill group, and progress is saved in the browser
-  (localStorage), so unlocked skills stay visible after a refresh. Playable with the keyboard (↑ ↓ / W S) or by tapping a lane
+- Gamified skills on the Play page: 3 levels (10 programming-language logos each, 3 lives per level,
+  retry a lost level). Each cleared level unlocks its skill group(s). Progress of an unfinished game is saved in the
+  browser (localStorage) and the About page shows the skills unlocked so far; after a completed game, the next visit
+  to the Play page starts a fresh game. Playable with the keyboard (↑ ↓ / W S) or by tapping a lane
 - Accessibility basics: semantic HTML, skip link, keyboard-friendly menu, visible focus outlines,
   alt text on every image, WCAG AA color contrast, and support for reduced-motion settings
 - Built with plain HTML, CSS, and JavaScript, so there are no frameworks and no build step
@@ -40,16 +42,19 @@ OrujHeydarov.github.io/
 ├── index.html              # Home page
 ├── about.html              # About page
 ├── projects.html           # Projects page
+├── play.html               # Play page (skills game)
 ├── css/
 │   ├── style.css           # Shared styles: theme colours, ocean background, spotlight, header, footer
 │   ├── home.css            # Home page styles (hero, wanted poster, route map)
-│   ├── about.css           # About page styles
+│   ├── about.css           # About page styles (incl. locked skill cards)
+│   ├── play.css            # Play page styles (the Sea trial game)
 │   └── projects.css        # Projects page styles
 ├── js/
 │   ├── main.js             # Menu, header on scroll, progress line, scroll reveal, footer year
 │   ├── spotlight.js        # Mouse spotlight and sea-chart reveal (every page)
 │   ├── tech-logos.js       # Logo data for the game (Simple Icons, CC0)
-│   └── about.js            # Logo-catching game and skills reveal (About page)
+│   ├── game.js             # Sea trial game: levels, saving progress, unlocking skills (Play page)
+│   └── skills.js           # Opens the skill cards already unlocked in the game (About page)
 ├── assets/images/
 │   ├── profile.jpg         # Profile photo
 │   ├── sea-chart.svg       # Original sea-chart background texture
