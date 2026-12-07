@@ -26,11 +26,14 @@ const CONFIG = {
 
 // Each level is a little faster than the one before.
 // duration = ms a logo needs to cross the field (start of level -> end of level)
+// minArrivalGap = shortest time between two logos reaching the catcher (the player's reaction time)
 const LEVELS = [
-  { startDuration: 3300, endDuration: 2800, spawnEvery: 1150, minArrivalGap: 780 },
-  { startDuration: 2900, endDuration: 2450, spawnEvery: 1000, minArrivalGap: 700 },
-  { startDuration: 2550, endDuration: 2150, spawnEvery: 880,  minArrivalGap: 630 },
+  { startDuration: 2800, endDuration: 2400, spawnEvery: 1000, minArrivalGap: 780 },
+  { startDuration: 2450, endDuration: 2080, spawnEvery: 880,  minArrivalGap: 700 },
+  { startDuration: 2170, endDuration: 1830, spawnEvery: 780,  minArrivalGap: 630 },
 ];
+const SPEED_VARIATION = 0.06; // each logo is up to 6% faster or slower, so the rhythm is less mechanical
+const SWAY_PX = 3;            // gentle up-and-down "wave" motion while a logo crosses (visual only)
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -194,7 +197,8 @@ if (game && board && typeof TECH_LOGOS !== "undefined") {
   function spawnLogo() {
     const s = state.settings;
     const progress = state.score / CONFIG.goal;
-    const duration = s.startDuration - (s.startDuration - s.endDuration) * progress;
+    const baseDuration = s.startDuration - (s.startDuration - s.endDuration) * progress;
+    const duration = baseDuration * (1 + (Math.random() * 2 - 1) * SPEED_VARIATION);
     const arrival = state.clock + duration;
 
     // Keep a fair gap between logos reaching the catcher
@@ -221,7 +225,7 @@ if (game && board && typeof TECH_LOGOS !== "undefined") {
     el.innerHTML = svgFor(logo);
     field.appendChild(el);
 
-    state.logos.push({ el, lane, name: logo.name, start: state.clock, duration, done: false });
+    state.logos.push({ el, lane, name: logo.name, start: state.clock, duration, phase: Math.random() * Math.PI * 2, done: false });
     state.lastArrival = arrival;
     state.nextSpawn = state.clock + s.spawnEvery * (0.75 + Math.random() * 0.5);
   }
@@ -244,7 +248,9 @@ if (game && board && typeof TECH_LOGOS !== "undefined") {
       if (logo.done) continue;
       const p = (state.clock - logo.start) / logo.duration;
       const x = -tile + p * (endX + tile);
-      logo.el.style.transform = `translate3d(${x}px, 0, 0)`;
+      // a small wave motion inside the lane (the lane, and so the catch, never changes)
+      const y = reduceMotion ? 0 : Math.sin(state.clock / 260 + logo.phase) * SWAY_PX;
+      logo.el.style.transform = `translate3d(${x}px, ${y.toFixed(1)}px, 0)`;
       if (p >= 1) resolveLogo(logo);
       if (!state.running) return; // the round ended inside resolveLogo
     }
